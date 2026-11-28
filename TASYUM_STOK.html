@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171126">
+<title>TAŞYUM STOK v69 - Yeni Ana Ekran Tasarımı</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;overscroll-behavior-x:none}
+html{min-height:100%;scroll-behavior:auto}
+body{background:#100d1b;color:#f7f3ff;font-family:Arial,sans-serif;min-height:100vh;position:relative;touch-action:pan-y; -webkit-text-size-adjust:100%}
+button,input,select{touch-action:manipulation}
+main,section,.card{min-width:0}
+img,table,pre{max-width:100%}
+header{padding:16px 18px;background:linear-gradient(135deg,#211535,#171126);border-bottom:1px solid #8b5cf6;position:relative}
+.headerbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.header-actions{display:flex;gap:7px;align-items:center}
+.header-actions button{width:auto;min-width:42px;margin:0;padding:9px 12px;font-size:18px}
+.header-actions .secondary{font-size:13px}
+h1{margin:0;color:#c4a5ff;font-size:25px;letter-spacing:2px}
+header p{margin:7px 0 0;color:#b9c2d0;font-size:13px}
+main{padding:16px;width:100%;max-width:650px;margin:0 auto}
+.card{min-width:0;max-width:100%;overflow:hidden;background:linear-gradient(145deg,#211a32,#191426);border:1px solid #49365f;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;color:#c4a5ff;margin:0 0 13px}
+input,select,button{max-width:100%;min-width:0;width:100%;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #53627a;background:#100d1b;color:white;font-size:15px}
+button{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#ffffff;font-weight:bold;border:0;cursor:pointer}
+button.secondary{background:#38294d;color:#f7f3ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{min-width:0;background:#100d1b;border-radius:10px;padding:13px}
+.stat small{color:#aeb9c9}
+.stat strong{display:block;color:#c4a5ff;font-size:22px;margin-top:7px;overflow-wrap:anywhere}
+.product{padding:12px;border-bottom:1px solid #49365f;overflow-wrap:anywhere}
+.product strong{color:#c4a5ff}
+.muted{color:#aeb9c9;font-size:13px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:15px}
+nav button{font-size:13px;padding:12px 4px;white-space:normal}
+.hidden{display:none!important}.divider{height:1px;background:#49365f;margin:16px 0}
+#sectionBack{margin:0 0 12px}#sectionBack button{width:auto;min-width:150px}
+label{display:block}
+.customer-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.customer-actions button,.customer-save{width:auto;min-width:0;padding:7px 10px;margin:2px 0;font-size:12px;border-radius:7px}
+.customer-fields{display:grid;grid-template-columns:1fr;gap:2px}
+.customer-log{margin-top:10px;padding:10px;background:#100d1b;border-radius:9px}
+.customer-log input{margin:4px 0;padding:10px;font-size:14px}
+.customer-log button{width:auto;padding:7px 10px;font-size:12px;margin:3px 4px 3px 0}
+.customer-entry{padding:7px 0;border-bottom:1px solid #49365f;font-size:13px}
+.movement-static{width:100%;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #53627a;background:#26364d;color:#c4a5ff;font-size:15px;font-weight:bold}
+.wholesaler-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wholesaler-actions button,.wholesaler-form button{width:auto;padding:8px 10px;font-size:12px}
+.wholesaler-form{margin-top:10px;padding:10px;background:#100d1b;border-radius:9px}
+.wholesaler-form input{margin:4px 0;padding:10px;font-size:14px}
+.wholesaler-history{margin-top:10px;padding:10px;background:#100d1b;border-radius:9px}
+.wholesaler-entry{padding:8px 0;border-bottom:1px solid #49365f;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:360px){
+ main{padding:10px}
+ header{padding:18px 14px}
+ .card{padding:13px}
+ h1{font-size:22px}
+ .stat strong{font-size:19px}
+ nav{gap:5px}
+ nav button{font-size:12px}
+}
+
+/* v23: gerçek arayüz yenilemesi - mor koyu modern kontrol paneli */
+:root{--accent:#9b6cff;--accent2:#6d3be8;--panel:#1b1630;--panel2:#241b3d;--line:rgba(180,145,255,.20)}
+body{background:radial-gradient(ellipse at 50% -15%,#38215f 0%,#171126 42%,#0d0b16 100%);color:#f8f5ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:20px 18px 18px;background:linear-gradient(120deg,rgba(47,30,79,.98),rgba(21,16,38,.98));border:0;border-bottom:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.headerbar>div:first-child{display:flex;align-items:center;gap:12px}
+.headerbar>div:first-child:before{content:"🥚";display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#a77aff,#6334d6);font-size:23px;box-shadow:0 6px 18px #7c3aed55}
+h1{font-size:21px;letter-spacing:1.7px;color:#fff!important;font-weight:850}
+header p{margin:4px 0 0!important;color:#c9bbeb!important;font-size:12px;letter-spacing:.25px}
+.header-actions button{width:42px;height:42px;padding:0;border-radius:14px;background:#352653!important;color:#eee5ff!important;border:1px solid #6b4b9a!important;box-shadow:none;font-size:18px}
+main{max-width:720px;padding:18px 15px 34px}
+#app>.card:first-child{position:relative;overflow:hidden;padding:20px;border:1px solid #65459a;border-radius:22px;background:linear-gradient(135deg,#332052 0%,#211735 55%,#191329 100%)!important;box-shadow:0 14px 35px rgba(0,0,0,.26)}
+#app>.card:first-child:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-58px;top:-82px;background:radial-gradient(circle,#a879ff55,transparent 70%);pointer-events:none}
+#clock{color:#cbb9ec!important;font-size:12px;letter-spacing:.3px;margin-bottom:14px}
+#app>.card:first-child h2{font-size:16px;color:#fff!important;margin-bottom:14px;letter-spacing:.3px}
+.grid{gap:12px}
+.stat{padding:17px 15px;border-radius:17px;background:linear-gradient(145deg,#4a2d75,#30204d)!important;border:1px solid #7955a9;box-shadow:inset 0 1px 0 #ffffff12}
+.stat small{color:#d4c5ef!important;font-size:11px;line-height:1.4}
+.stat strong{font-size:27px!important;color:#fff!important;font-weight:800;margin-top:8px}
+nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0 18px}
+nav button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:76px;padding:13px 12px;margin:0;border-radius:18px;border:1px solid #594078;background:linear-gradient(145deg,#2b2042,#1c172d)!important;color:#f5efff!important;text-align:left;font-size:13px;font-weight:700;box-shadow:0 7px 18px rgba(0,0,0,.2);white-space:normal}
+nav button:before{display:grid;place-items:center;content:"";width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:linear-gradient(145deg,#9a70ed,#6335c6);font-size:20px;box-shadow:0 5px 12px #673ab744}
+nav button:nth-child(1):before{content:"⌂"}nav button:nth-child(2):before{content:"▦"}nav button:nth-child(3):before{content:"⇄"}nav button:nth-child(4):before{content:"♙"}nav button:nth-child(5):before{content:"▣"}
+nav button:active{transform:scale(.98)}
+#home.card{padding:21px;border-radius:21px;background:linear-gradient(145deg,#241a39,#191426)!important;border:1px solid #543b76}
+#home h2{font-size:19px;color:#d9c5ff!important}
+#home p{line-height:1.65}
+.card{padding:18px;border-radius:19px;background:linear-gradient(145deg,#211a32,#181324)!important;border:1px solid #49365f;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.card h2{color:#d1baff!important;font-size:17px;letter-spacing:.2px}
+input,select{background:#100d1b!important;color:#f7f3ff!important;border:1px solid #584477!important;border-radius:12px;padding:14px}
+input:focus,select:focus{outline:2px solid #9567ec;outline-offset:1px}
+button{background:linear-gradient(135deg,#a77aff,#713de0)!important;color:white!important;border:0;border-radius:12px;box-shadow:0 5px 14px #6e3bd633;padding:13px 15px}
+button.secondary{background:#38294d!important;border:1px solid #654b85!important;color:#f5efff!important;box-shadow:none}
+.divider{background:#49365f}
+.product,.customer-entry,.wholesaler-entry{border-color:#49365f}
+.movement-static{border-color:#654b85;background:#2c2043;color:#d8c5ff}
+@media(max-width:370px){main{padding:12px 10px 28px}nav{gap:8px}nav button{min-height:70px;padding:10px 8px;font-size:12px}nav button:before{width:36px;height:36px;flex-basis:36px}#app>.card:first-child{padding:16px}.stat{padding:13px 10px}}
+
+
+/* v24 - Kullanıcının seçtiği 1 numaralı açılış tasarımı */
+header{padding:22px 16px 18px;background:linear-gradient(145deg,#18072f,#09051b 72%,#211044)!important;border-bottom:1px solid #8b42ff!important}
+.headerbar{justify-content:center;min-height:106px;position:relative}
+.headerbar>div:first-child{flex-direction:column;justify-content:center;gap:7px;text-align:center}
+.headerbar>div:first-child:before{content:none!important}
+h1{font-size:25px!important;letter-spacing:1.3px!important}
+header p{font-size:13px!important}
+.header-actions{position:absolute;right:0;top:0}
+main{max-width:560px;padding:15px 13px 30px}
+#app>.card:first-child{padding:18px 16px 17px;border-radius:22px;background:linear-gradient(145deg,#1e0a3e,#100822 75%)!important;border:1px solid #8736d9;box-shadow:0 10px 28px #05020d99}
+#clock{display:block;text-align:center;padding:11px 12px;margin:0 0 16px;border-radius:13px;background:linear-gradient(100deg,#7424d8,#3e0b91);color:#fff!important;font-size:14px!important;font-weight:750;letter-spacing:.2px}
+#app>.card:first-child h2{text-align:center;font-size:18px!important}
+.grid{gap:12px}
+.stat{min-height:105px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:17px;padding:15px 10px}
+.stat:nth-child(1){background:linear-gradient(145deg,#8b20ed,#4310a4)!important;border:1px solid #b45aff}
+.stat:nth-child(2){background:linear-gradient(145deg,#0caf55,#07572e)!important;border:1px solid #22d76d}
+.stat small{color:#fff!important;font-size:12px!important;font-weight:700}
+.stat strong{color:#fff!important;font-size:29px!important}
+nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0 18px}
+nav button{min-height:86px;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center;padding:11px 8px;border-radius:17px;font-size:14px!important;border:1px solid #9b63ef!important}
+nav button:before{width:32px;height:32px;flex-basis:32px;border-radius:10px;font-size:22px;background:transparent!important;box-shadow:none!important}
+nav button:nth-child(1){background:linear-gradient(145deg,#7425e9,#38108c)!important}
+nav button:nth-child(2){background:linear-gradient(145deg,#0c9e53,#07522e)!important;border-color:#21d56b!important}
+nav button:nth-child(3){background:linear-gradient(145deg,#f07817,#a63c08)!important;border-color:#ffad54!important}
+nav button:nth-child(4){background:linear-gradient(145deg,#176fe8,#0a347f)!important;border-color:#55a3ff!important}
+nav button:nth-child(5){background:linear-gradient(145deg,#e51b67,#8d1045)!important;border-color:#ff5796!important}
+nav button:active{transform:scale(.98)}
+#home.card{border-radius:19px}
+@media(max-width:370px){header{padding:18px 12px 15px}.headerbar{min-height:96px}.headerbar>div:first-child:before{width:58px;height:58px;flex-basis:58px}h1{font-size:22px!important}nav button{min-height:78px;font-size:12px!important}}
+
+
+
+/* v25 - Kullanıcının seçtiği 4 numaralı açılış tasarımı: dikey menü */
+header{padding:22px 17px 18px!important;background:linear-gradient(120deg,#18072f 0%,#100820 62%,#251044 100%)!important;border-bottom:1px solid #7540b5!important}
+.headerbar{justify-content:space-between!important;align-items:center!important;min-height:96px!important;position:relative}
+.headerbar>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;text-align:left!important;max-width:75%}
+.headerbar>div:first-child:before{content:"🐓"!important;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:82px!important;height:82px!important;flex:0 0 82px!important;border-radius:22px!important;font-size:49px!important;background:linear-gradient(145deg,#59328b,#21133c)!important;border:1px solid #9d65df!important;box-shadow:0 8px 24px #05020d88!important}
+h1{font-size:24px!important;letter-spacing:1.1px!important;text-align:left!important}
+header p{font-size:12px!important;text-align:left!important;max-width:220px;line-height:1.4}
+.header-actions{position:absolute!important;right:0!important;top:0!important;display:flex!important;gap:5px!important;z-index:2}
+.header-actions button{width:34px!important;height:34px!important;min-width:34px!important;border-radius:11px!important;font-size:15px!important;opacity:.92}
+main{max-width:560px!important;padding:14px 13px 30px!important}
+#app>.card:first-child{padding:17px 15px!important;border-radius:20px!important;background:linear-gradient(145deg,#211238,#120a20)!important;border:1px solid #684293!important}
+#clock{text-align:left!important;padding:10px 12px!important;margin-bottom:13px!important;border-radius:11px!important;background:linear-gradient(100deg,#57259a,#32145e)!important;font-size:13px!important}
+#app>.card:first-child h2{text-align:left!important;font-size:17px!important;margin-bottom:12px!important}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.stat{min-height:84px!important;align-items:flex-start!important;text-align:left!important;padding:13px!important;border-radius:14px!important}
+.stat:nth-child(1){background:linear-gradient(145deg,#53258b,#2a1450)!important;border:1px solid #8954c6!important}
+.stat:nth-child(2){background:linear-gradient(145deg,#145c45,#103629)!important;border:1px solid #238d69!important}
+.stat small{font-size:11px!important;line-height:1.35!important}
+.stat strong{font-size:25px!important;margin-top:5px!important}
+nav{display:flex!important;flex-direction:column!important;gap:8px!important;margin:14px 0 17px!important}
+nav button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:48px!important;padding:8px 12px!important;margin:0!important;border-radius:14px!important;text-align:left!important;font-size:13px!important;font-weight:700!important;background:linear-gradient(100deg,#2d1b49,#1b142b)!important;border:1px solid #583b79!important;box-shadow:0 5px 14px #0004!important}
+nav button:before{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;flex:0 0 31px!important;border-radius:10px!important;font-size:19px!important;background:linear-gradient(145deg,#8b55d0,#4b2587)!important;box-shadow:none!important}
+nav button:nth-child(1):before{content:"⌂"!important}nav button:nth-child(2):before{content:"▦"!important}nav button:nth-child(3):before{content:"⇄"!important}nav button:nth-child(4):before{content:"♙"!important}nav button:nth-child(5):before{content:"▣"!important}
+nav button:after{content:"›";margin-left:auto;color:#c5a6ed;font-size:23px;font-weight:400}
+nav button:nth-child(1){border-left:3px solid #a66aff!important}nav button:nth-child(2){border-left:3px solid #22b875!important}nav button:nth-child(3){border-left:3px solid #f49a37!important}nav button:nth-child(4){border-left:3px solid #438ff1!important}nav button:nth-child(5){border-left:3px solid #e94c91!important}
+#home.card{padding:18px!important;border-radius:18px!important}
+@media(max-width:370px){header{padding:18px 13px 15px!important}.headerbar{min-height:86px!important}.headerbar>div:first-child:before{width:68px!important;height:68px!important;font-size:41px!important}h1{font-size:21px!important}main{padding:11px 10px 25px!important}nav button{min-height:46px!important}.stat{padding:11px!important}}
+
+
+/* v32: bağımsız ayarlar, sol üst çıkış ve masraflar bölümü */
+header{padding-top:18px!important}
+#exitBtn{position:absolute;right:12px;left:auto;top:10px;z-index:5;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;margin:0!important;border-radius:12px!important;font-size:20px!important}
+.headerbar{justify-content:center!important;min-height:68px}
+.headerbar>div:first-child{justify-content:center}
+#home .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#home .home-shortcuts button{min-height:76px;border-radius:16px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:0;background:linear-gradient(145deg,#4a2d75,#30204d)!important;border:1px solid #7955a9!important;color:#fff!important}
+#home .home-shortcuts .shortcut-icon{font-size:25px;line-height:1.1}
+#expenses .expense-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#expenses .expense-summary .stat{padding:11px 8px}
+#expenses .expense-summary strong{font-size:16px}
+.expense-item{padding:12px;margin:9px 0;border:1px solid #604782;border-radius:13px;background:#171126}
+.expense-item .expense-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.expense-item .expense-amount{font-weight:800;color:#c4a5ff;white-space:nowrap}
+@media(max-width:370px){#expenses .expense-summary{grid-template-columns:1fr 1fr}#exitBtn{right:8px;left:auto;top:8px}}
+
+
+/* v34: üst köşe simgeleri, çalışan tema paletleri ve okunaklı menü */
+:root{--tasyum-font-size:16px;--tasyum-accent:#9b6cff;--tasyum-accent2:#6d3be8;--tasyum-bg:#100d1b;--tasyum-panel:#211a32;--tasyum-panel2:#2d1b49;--tasyum-line:#65459a;--tasyum-fg:#f8f5ff;--tasyum-muted:#c8bddb;--tasyum-field:#100d1b}
+body{background:var(--tasyum-bg)!important;color:var(--tasyum-fg)!important;font-size:var(--tasyum-font-size)!important}
+header{background:var(--tasyum-panel)!important;border-color:var(--tasyum-accent)!important}
+.headerbar{padding:0 48px!important}
+#exitBtn{right:12px!important;left:auto!important;top:10px!important}
+.card,#app>.card:first-child,#home.card{background:var(--tasyum-panel)!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important}
+#app>.card:first-child{background:linear-gradient(135deg,var(--tasyum-panel2),var(--tasyum-panel))!important}
+h1,h2,.product strong,.stat strong{color:var(--tasyum-accent)!important}
+header p,.muted,small{color:var(--tasyum-muted)!important}
+input,select,.stat,.customer-log,.wholesaler-form,.wholesaler-history,.product{background:var(--tasyum-field)!important;color:var(--tasyum-fg)!important;border-color:var(--tasyum-line)!important}
+button:not(.secondary){background:linear-gradient(135deg,var(--tasyum-accent),var(--tasyum-accent2))!important;color:#fff!important}
+button.secondary,.header-actions button{background:var(--tasyum-panel2)!important;color:var(--tasyum-fg)!important;border:1px solid var(--tasyum-line)!important}
+#home .home-shortcuts button{background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important;font-size:18px!important;font-weight:800!important;min-height:88px!important}
+#home .home-shortcuts .shortcut-icon{font-size:30px!important}
+nav button{font-size:16px!important;min-height:56px!important}
+#clock{background:linear-gradient(100deg,var(--tasyum-accent2),var(--tasyum-accent))!important;color:#fff!important}
+@media(max-width:370px){#exitBtn{right:8px!important;left:auto!important;top:8px!important}.headerbar{padding:0 44px!important}#home .home-shortcuts button{font-size:17px!important}}
+
+/* v35: Genel Durum yazılarını Ürünler bölümündeki açıklama/etiketlerle eşitle */
+#dashboard .stat small{font-family:inherit!important;font-size:13px!important;font-weight:400!important;line-height:1.4!important}
+
+/* v36: Genel Durum etiketleri ve tarih-saat menü yazılarıyla aynı okunaklı boyutta */
+#dashboard .stat small{font-family:inherit!important;font-size:16px!important;font-weight:700!important;line-height:1.4!important}
+#dashboard #clock{font-family:inherit!important;font-size:17px!important;font-weight:700!important;line-height:1.4!important}
+@media(max-width:370px){#dashboard .stat small{font-size:15px!important}#dashboard #clock{font-size:16px!important}}
+
+/* v38: iPhone ana ekran uygulamasinda dis sayfa kaymasini sabitle */
+html,body{
+  height:100%;
+  min-height:0;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
+body{
+  position:fixed!important;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:0!important;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden!important;
+}
+header{flex:0 0 auto}
+main{
+  flex:1 1 auto;
+  min-height:0;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+
+
+/* v42: iki sutunlu depo stok kartlari ve tavuk simgesinin kaldirilmasi */
+.stock-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.stock-card{min-width:0;padding:18px 12px;border:1px solid #68458d;border-radius:14px;background:linear-gradient(145deg,#38234f,#211532);text-align:center;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.stock-card:active{transform:scale(.98);background:#49305f}
+.stock-card-name{display:block;color:#e6d2ff;font-size:16px;font-weight:800;overflow-wrap:anywhere;margin-bottom:8px}
+.stock-card-number{display:block;color:#fff;font-size:32px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.stock-card-unit{display:block;color:#d5b9f5;font-size:13px;font-weight:700;margin-top:4px}
+.stock-grand-total{margin-top:14px;padding:14px;border:1px solid #68458d;border-radius:12px;background:#171126;color:#e6d2ff;text-align:center;font-weight:800}
+.stock-grand-total strong{display:block;color:#fff;font-size:25px;margin-top:4px}
+@media(max-width:360px){.stock-cards{gap:8px}.stock-card{padding:15px 8px}.stock-card-number{font-size:27px}.stock-card-name{font-size:14px}}
+
+
+
+/* v45: 1 numarali mor-altin kurumsal tasarim + giris logosu */
+:root{--gold:#f5c84b;--gold2:#ffe28a;--deep:#0c0619;--purple:#25094a;--purple2:#4b1190;--violet:#8d20e8;--panel:#1a0d31;--panel2:#281044;--line:#7540a7}
+body{background:radial-gradient(ellipse at 50% -15%,#35105f 0%,#10071f 48%,#080511 100%)!important;color:#fff!important}
+header{position:relative!important;overflow:hidden!important;padding:17px 16px 19px!important;background:linear-gradient(115deg,#10051f 0%,#21083e 55%,#10051f 100%)!important;border:0!important;border-bottom:2px solid var(--gold)!important;box-shadow:0 8px 26px #0008!important}
+header:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-20px;height:34px;border-top:2px solid var(--gold);border-radius:50%;box-shadow:0 -5px 18px #e9b93b55;pointer-events:none}
+.headerbar{min-height:74px!important;justify-content:center!important;padding:0 42px!important}
+.headerbar>div:first-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:13px!important;max-width:none!important;text-align:left!important}
+.headerbar>div:first-child:before{content:none!important;display:none!important}
+.brand-lockup{display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important}
+.brand-copy h1{font-size:23px!important;letter-spacing:1.5px!important;color:#fff!important;font-weight:900!important;text-shadow:0 2px 12px #b45aff55}
+.brand-copy p{margin:3px 0 0!important;color:#e4d2ff!important;font-size:12px!important;letter-spacing:.35px!important}
+.egg-logo{position:relative;display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#59248b,#1a082f 72%);border:1px solid #9a62c7;box-shadow:0 0 18px #a64cff55,inset 0 0 12px #0008}
+.egg-logo:before{content:"";position:absolute;width:25px;height:34px;top:9px;left:16px;border-radius:52% 48% 48% 52%/60% 60% 40% 40%;transform:rotate(9deg);background:linear-gradient(145deg,#fff9e8 0%,#f4dca9 45%,#c9a7ff 100%);border:1px solid #fff5d7;box-shadow:0 3px 8px #0008}
+.egg-logo:after{content:"";position:absolute;width:43px;height:15px;left:7px;bottom:8px;border-bottom:4px solid var(--gold);border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(0 0 4px #f6cf58)}
+.egg-logo span{position:absolute;width:34px;height:8px;left:13px;bottom:12px;border-bottom:2px solid #fff1a8;border-radius:50%;transform:rotate(-25deg);z-index:2}
+#exitBtn{z-index:5!important;background:linear-gradient(145deg,#44205f,#241039)!important;border:1px solid #a879ce!important;color:#fff!important}
+main{max-width:590px!important;padding:16px 13px 30px!important}
+.card,#app>.card:first-child,#home.card{background:linear-gradient(150deg,#24103e 0%,#160b28 75%,#10081d 100%)!important;border:1px solid #74439b!important;border-radius:20px!important;box-shadow:0 10px 25px #0005,inset 0 1px #ffffff0c!important;color:#fff!important}
+.card h2,#home h2{color:#ffe28a!important;font-weight:800!important;letter-spacing:.25px!important}
+#app>.card:first-child{border-color:#a16a37!important}
+#clock{background:linear-gradient(100deg,#8e2be8,#4b1591)!important;border:1px solid #bd83f2!important;color:#fff!important}
+.stat{background:linear-gradient(145deg,#4b1b77,#25103f)!important;border:1px solid #a15bd1!important;border-radius:17px!important}
+.stat:nth-child(2){background:linear-gradient(145deg,#4b1b77,#25103f)!important;border-color:#a15bd1!important}
+.stat small{color:#f3e6ff!important}.stat strong{color:var(--gold)!important}
+.stock-card{background:linear-gradient(145deg,#4b1683,#230d43)!important;border:1px solid #bd75ed!important;box-shadow:0 7px 17px #0005,inset 0 1px #ffffff18!important}
+.stock-card-name,.stock-card-number,.stock-grand-total strong{color:var(--gold2)!important}
+.stock-card-unit,.stock-grand-total{color:#f3e5ff!important}
+.stock-grand-total{background:linear-gradient(100deg,#321253,#1a0b2e)!important;border-color:#b07a43!important}
+input,select{background:#10071e!important;border:1px solid #79509b!important;color:#fff!important}
+input:focus,select:focus{outline:2px solid var(--gold)!important}
+button:not(.secondary){background:linear-gradient(110deg,#a12bed,#650dc2)!important;border:1px solid #c07bf2!important;color:#fff!important;box-shadow:0 5px 14px #7a21bb55!important}
+button.secondary{background:linear-gradient(110deg,#39204f,#211232)!important;border:1px solid #8760a5!important;color:#fff!important}
+.product,.customer-entry,.wholesaler-entry{border-color:#684582!important}
+nav button{background:linear-gradient(145deg,#351453,#1c0c30)!important;border:1px solid #76469a!important;color:#fff!important}
+nav button:before{background:linear-gradient(145deg,#a22be9,#5b159e)!important}
+.divider{background:#684582!important}
+/* Login screen uses the same branded mark as the app header */
+.login-card{max-width:460px!important;margin:18px auto!important;padding:23px 20px!important;text-align:center!important;border-color:#a06a36!important;background:linear-gradient(155deg,#24103f,#10071f 78%)!important}
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:5px;margin:3px 0 21px}
+.login-egg{width:86px;height:86px;flex-basis:86px;margin-bottom:7px;border-color:#d4a94d;box-shadow:0 0 28px #a34bff66,inset 0 0 18px #0008}
+.login-egg:before{width:37px;height:50px;top:13px;left:24px}
+.login-egg:after{width:65px;height:21px;left:10px;bottom:12px;border-bottom-width:5px}
+.login-egg span{width:51px;left:17px;bottom:17px}
+.login-brand h2{margin:0!important;color:#fff!important;font-size:23px!important;letter-spacing:1.4px!important}
+.login-brand p{margin:0!important;color:#e5d3fa!important;font-size:12px!important}
+.login-title{padding-top:14px;border-top:1px solid #80552e;color:var(--gold2)!important}
+#lock input:not([type=checkbox]){text-align:center;letter-spacing:1px}
+#lock button{min-height:48px}
+@media(max-width:370px){.brand-copy h1{font-size:19px!important}.egg-logo{width:50px;height:50px;flex-basis:50px}.headerbar{padding:0 38px!important}.login-card{padding:19px 14px!important}}
+
+
+
+/* v46: Tum uygulama bolumlerinde 1 numarali mor-altin tasarim dili */
+:root{--gold:#f5c84b;--gold2:#ffe28a;--deep:#0c0619;--purple:#25094a;--purple2:#4b1190;--violet:#8d20e8;--panel:#1a0d31;--panel2:#281044;--line:#7540a7}
+#app{color:#fff!important}
+#app>.card,#app>section.card,#app>#historyCard,#app>#home,#app>#products,#app>#movement,#app>#customers,#app>#wholesalers,#app>#personnel,#app>#expenses{
+ background:linear-gradient(150deg,#24103e 0%,#160b28 75%,#10081d 100%)!important;
+ border:1px solid #8050a5!important;border-radius:20px!important;
+ box-shadow:0 10px 25px #0005,inset 0 1px #ffffff0c!important;color:#fff!important;
+ padding:19px!important;margin:0 0 16px!important
+}
+#app .card h2,#app section h2{color:var(--gold2)!important;font-weight:850!important;font-size:18px!important;letter-spacing:.25px!important;padding-bottom:9px;border-bottom:1px solid #80552e55}
+#app p.muted,#app .muted{color:#d7c7e8!important;line-height:1.55}
+#app label{color:#f1dfb7!important;font-weight:700!important;margin:8px 0 3px}
+#app input:not([type=checkbox]),#app select,#app textarea{
+ width:100%!important;min-height:47px!important;padding:13px 14px!important;margin:6px 0 10px!important;
+ background:linear-gradient(145deg,#10071e,#1c0c30)!important;color:#fff!important;
+ border:1px solid #80539f!important;border-radius:13px!important;box-shadow:inset 0 2px 7px #0005!important
+}
+#app input::placeholder{color:#bca9d0!important;opacity:1}
+#app input:focus,#app select:focus,#app textarea:focus{outline:2px solid var(--gold)!important;outline-offset:1px}
+#app button:not(.secondary){background:linear-gradient(110deg,#a12bed,#650dc2)!important;border:1px solid #c07bf2!important;color:#fff!important;border-radius:13px!important;box-shadow:0 5px 14px #7a21bb55!important;font-weight:800!important}
+#app button.secondary{background:linear-gradient(110deg,#39204f,#211232)!important;border:1px solid #a17ab8!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important}
+#app .divider{height:1px;background:linear-gradient(90deg,transparent,#b08042,transparent)!important;margin:18px 0!important}
+#app .product,#app .customer-entry,#app .wholesaler-entry,#app .personnel-entry,#app .expense-entry,#app #historyList>div,#app #personnelList>div,#app #customerList>div,#app #wholesalerList>div,#app #expenseList>div{
+ background:linear-gradient(145deg,#32164f,#1b0d2e)!important;border:1px solid #684582!important;border-radius:14px!important;
+ padding:13px!important;margin:9px 0!important;color:#f8f1ff!important;box-shadow:0 5px 14px #0004!important
+}
+#app .product strong,#app .customer-entry strong,#app .wholesaler-entry strong{color:var(--gold2)!important}
+#app .customer-log,#app .wholesaler-form,#app .wholesaler-history,#app .movement-static,#app .expense-summary,.customer-fields{
+ background:linear-gradient(145deg,#211033,#150a25)!important;border:1px solid #684582!important;border-radius:15px!important;padding:12px!important;color:#fff!important
+}
+#app .stat,#app .expense-summary .stat{background:linear-gradient(145deg,#4b1b77,#25103f)!important;border:1px solid #a15bd1!important;border-radius:17px!important}
+#app .stat small{color:#f3e6ff!important}#app .stat strong{color:var(--gold)!important}
+#app #home{border-color:#a16a37!important}
+#app #home .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+#app #home .home-shortcuts button{min-height:86px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:linear-gradient(145deg,#4b1683,#230d43)!important;border:1px solid #bd75ed!important;color:#fff!important}
+#app #home .shortcut-icon{font-size:27px!important}
+#app nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:15px 0 17px!important;padding:0!important}
+#app nav button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;min-height:65px!important;margin:0!important;padding:11px 12px!important;border-radius:16px!important;text-align:left!important;font-size:14px!important;font-weight:800!important;white-space:normal!important;background:linear-gradient(145deg,#351453,#1c0c30)!important;border:1px solid #76469a!important;color:#fff!important;box-shadow:0 6px 16px #0005!important}
+#app nav button:before{display:grid!important;place-items:center!important;content:""!important;width:37px!important;height:37px!important;flex:0 0 37px!important;border-radius:12px!important;background:linear-gradient(145deg,#a22be9,#5b159e)!important;color:#fff!important;font-size:20px!important;box-shadow:0 3px 9px #0004!important}
+#app nav button:nth-child(1):before{content:"⌂"!important}#app nav button:nth-child(2):before{content:"▦"!important}#app nav button:nth-child(3):before{content:"⇄"!important}#app nav button:nth-child(4):before{content:"♙"!important}#app nav button:nth-child(5):before{content:"▣"!important}#app nav button:nth-child(6):before{content:"♧"!important}#app nav button:nth-child(7):before{content:"₺"!important}
+#app nav button:after{content:"›";margin-left:auto;color:var(--gold2);font-size:23px;font-weight:400}
+#sectionBack button{background:linear-gradient(110deg,#4a205f,#211232)!important;border:1px solid #9b6aaf!important}
+#app #historyCard{border-color:#a16a37!important}
+#app #historyList:empty:after{content:"Henüz işlem bulunmuyor.";display:block;color:#d7c7e8;padding:13px}
+#app table{width:100%;border-collapse:separate;border-spacing:0 6px;color:#fff!important}
+#app th{color:var(--gold2)!important;background:#32164f!important;padding:10px}
+#app td{background:#211033!important;padding:10px;border-top:1px solid #684582;border-bottom:1px solid #684582}
+#app .stock-card{background:linear-gradient(145deg,#4b1683,#230d43)!important;border:1px solid #bd75ed!important}
+@media(max-width:370px){#app>.card,#app>section.card,#app>#historyCard{padding:15px!important}#app nav{gap:8px!important}#app nav button{min-height:59px!important;padding:9px!important;font-size:12px!important}#app nav button:before{width:32px!important;height:32px!important;flex-basis:32px!important}}
+
+
+/* v47: Tasarim 1 ile tum ekranlarda ortak son katman */
+:root{--gold:#f6cc59;--gold-soft:#ffe7a3;--night:#0b0615;--plum:#190b2b;--panel:#211036;--panel-hi:#30164b;--edge:#76502e}
+body{background:radial-gradient(ellipse at 50% -12%,#48206d 0%,#1a0b2b 38%,#090511 100%)!important;color:#fff!important}
+header{background:linear-gradient(115deg,#0d0618 0%,#241039 52%,#10071d 100%)!important;border-bottom:2px solid var(--gold)!important}
+header:after{border-top-color:var(--gold)!important;box-shadow:0 -5px 18px #f5c84b44!important}
+.brand-copy h1{color:#fff!important;text-shadow:0 2px 14px #b46aff66!important}
+.egg-logo{background:radial-gradient(circle at 35% 25%,#69399a,#170824 72%)!important;border:1px solid var(--gold)!important;box-shadow:0 0 20px #a64cff55,inset 0 0 12px #0009!important}
+.card,#app>.card,#app>div.card,#app>section.card{background:linear-gradient(145deg,#2a1640 0%,#1b0d2d 58%,#12091f 100%)!important;border:1px solid #8b623e!important;border-radius:21px!important;box-shadow:0 12px 28px #0007,inset 0 1px #ffffff12!important}
+#dashboard{background:linear-gradient(145deg,#321b4b 0%,#1d0e30 62%,#12091e 100%)!important;border:1px solid #c0924a!important}
+#app h2,.card h2{color:var(--gold-soft)!important;text-shadow:0 1px 8px #f6cc591c!important}
+#clock{display:inline-block;padding:7px 11px;border-radius:10px;background:#160a25!important;border:1px solid #8a623d!important;color:#f6d98b!important}
+#app .stat{background:linear-gradient(145deg,#512d73,#2a1642)!important;border:1px solid #bd9251!important;border-radius:17px!important;box-shadow:inset 0 1px #ffffff18,0 7px 16px #0005!important}
+#app .stat strong{color:var(--gold-soft)!important;font-size:29px!important}
+#app .stock-card{background:linear-gradient(145deg,#54277d,#28123f)!important;border:1px solid #d2a34d!important;border-radius:18px!important;box-shadow:0 8px 18px #0006,inset 0 1px #ffffff20!important}
+#app .stock-card-name{color:#fff!important;font-weight:850!important}
+#app .stock-card-number{color:var(--gold-soft)!important}
+#app .stock-grand-total{background:linear-gradient(100deg,#3a1b52,#1a0c2a)!important;border:1px solid #d2a34d!important;border-radius:15px!important;color:#fff!important}
+#app .stock-grand-total strong{color:var(--gold-soft)!important}
+#app nav button{background:linear-gradient(145deg,#35194e,#1a0c2a)!important;border:1px solid #8c603e!important;border-radius:17px!important;box-shadow:0 7px 17px #0006!important}
+#app nav button:before{background:linear-gradient(145deg,#9c55d4,#51227e)!important;border:1px solid #d2a34d!important;color:#ffe9a8!important}
+#app nav button:after{color:var(--gold-soft)!important}
+#app input:not([type=checkbox]),#app select,#app textarea,#lock input:not([type=checkbox]){background:linear-gradient(145deg,#10071c,#241035)!important;border:1px solid #9a7048!important;border-radius:13px!important;color:#fff!important}
+#app input:focus,#app select:focus,#app textarea:focus,#lock input:focus{outline:2px solid var(--gold)!important;box-shadow:0 0 0 4px #f5c84b20!important}
+#app button:not(.secondary),#lock button:not(.secondary){background:linear-gradient(110deg,#9a35cf,#5b1a91)!important;border:1px solid #d0a04c!important;border-radius:13px!important;color:#fff!important;box-shadow:0 6px 15px #0005!important}
+#app button.secondary,#lock button.secondary{background:linear-gradient(110deg,#3b234d,#21112f)!important;border:1px solid #a17b58!important;border-radius:13px!important;color:#ffe9b0!important}
+#app .product,#app .customer-entry,#app .wholesaler-entry,#app .personnel-entry,#app .expense-entry,#app #historyList>div,#app #personnelList>div,#app #customerList>div,#app #wholesalerList>div,#app #expenseList>div{background:linear-gradient(145deg,#321b49,#1a0d2a)!important;border:1px solid #76502e!important;border-radius:15px!important;box-shadow:0 6px 15px #0005!important}
+#app .customer-log,#app .wholesaler-form,#app .wholesaler-history,#app .movement-static,#app .expense-summary{background:linear-gradient(145deg,#211131,#14091f)!important;border:1px solid #805a3b!important;border-radius:16px!important}
+#app .divider{background:linear-gradient(90deg,transparent,#c49a52,transparent)!important}
+#lock.login-card{background:linear-gradient(150deg,#2b1642,#160a25 80%)!important;border:1px solid #c0924a!important;border-radius:24px!important;box-shadow:0 16px 36px #0008!important}
+#lock .login-title{border-top:1px solid #a77b43!important;color:var(--gold-soft)!important}
+@media(max-width:370px){#app .stat strong{font-size:24px!important}#app nav button{min-height:62px!important}}
+
+
+.confirm-overlay{position:fixed;inset:0;z-index:99999;background:rgba(5,2,14,.78);display:flex;align-items:center;justify-content:center;padding:20px}
+.confirm-box{width:100%;max-width:360px;background:linear-gradient(145deg,#2b1748,#160d27);border:1px solid #a875ff;border-radius:18px;padding:20px;box-shadow:0 18px 55px #0009;text-align:center}
+.confirm-box h3{color:#e5d2ff;margin:0 0 10px;font-size:18px}.confirm-box p{color:#d4c5e9;font-size:14px;line-height:1.5;margin:0 0 18px}.confirm-actions{display:flex;gap:10px}.confirm-actions button{width:50%;margin:0}.confirm-actions .cancel{background:#40334f!important;border:1px solid #806b9a!important}.record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.record-actions button{width:auto;min-width:88px;padding:8px 12px;font-size:12px}
+
+/* Alış ve satış seçim kutuları yan yana */
+.movement-kind-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.movement-kind-switch .movement-kind-button{min-height:58px;border-radius:14px;font-size:17px;font-weight:800;letter-spacing:.3px;background:linear-gradient(145deg,#24103e,#160b28)!important;border:1px solid #7540a7!important;color:#e8d9ff!important}
+.movement-kind-switch .movement-kind-button.active{background:linear-gradient(135deg,#8d20e8,#4b1190)!important;border:2px solid #f5c84b!important;color:#fff!important;box-shadow:0 0 0 2px #f5c84b22,0 5px 14px #0005}
+
+/* v50: Ürün Tanımlama listesinin yazıları daha okunaklı */
+#products #productList .product{font-size:16px!important;line-height:1.55!important;padding:16px!important}
+#products #productList .product>strong{display:inline-block;font-size:20px!important;line-height:1.35!important;margin-bottom:4px!important}
+#products #productList .product .muted{font-size:16px!important;line-height:1.6!important}
+#products #productList .product small{display:inline-block;font-size:14px!important;line-height:1.45!important;margin-top:5px!important}
+#products #productList .record-actions button{font-size:15px!important;min-height:42px!important;padding:9px 15px!important}
+
+/* v50: Tema seçimlerini tüm arayüze uygula; mor-altın varsayılan görünümü koru */
+body{background:radial-gradient(ellipse at 50% -12%,var(--tasyum-panel2) 0%,var(--tasyum-bg) 58%,var(--tasyum-bg) 100%)!important;color:var(--tasyum-fg)!important}
+header{background:linear-gradient(115deg,var(--tasyum-bg),var(--tasyum-panel),var(--tasyum-bg))!important;border-bottom:2px solid var(--tasyum-highlight)!important}
+header:after{border-top-color:var(--tasyum-highlight)!important}
+#app>.card,#app>section.card,#app>#historyCard,#app>#home,#app>#products,#app>#movement,#app>#customers,#app>#wholesalers,#app>#personnel,#app>#expenses,.card{background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel),var(--tasyum-bg))!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important}
+#app h2,.card h2,#app .product strong{color:var(--tasyum-highlight)!important}
+#app p.muted,#app .muted,#app label{color:var(--tasyum-muted)!important}
+#app input:not([type=checkbox]),#app select,#app textarea,#lock input:not([type=checkbox]){background:var(--tasyum-field)!important;color:var(--tasyum-fg)!important;border-color:var(--tasyum-line)!important}
+#app button:not(.secondary),#lock button:not(.secondary){background:linear-gradient(110deg,var(--tasyum-accent),var(--tasyum-accent2))!important;border-color:var(--tasyum-line)!important;color:#fff!important}
+#app button.secondary,#lock button.secondary,#sectionBack button{background:linear-gradient(110deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important}
+#app .product,#app .customer-entry,#app .wholesaler-entry,#app .personnel-entry,#app .expense-entry,#app #historyList>div,#app #personnelList>div,#app #customerList>div,#app #wholesalerList>div,#app #expenseList>div{background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important}
+#app .stat,#app .expense-summary .stat,#app .stock-card,#app #home .home-shortcuts button{background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border-color:var(--tasyum-line)!important}
+#app .stat strong,#app .stock-card-number,#app .stock-grand-total strong,#app nav button:after{color:var(--tasyum-highlight)!important}
+#app nav button{background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border-color:var(--tasyum-line)!important;color:var(--tasyum-fg)!important}
+#app nav button:before{background:linear-gradient(145deg,var(--tasyum-accent),var(--tasyum-accent2))!important;border-color:var(--tasyum-line)!important}
+#clock{background:linear-gradient(100deg,var(--tasyum-accent2),var(--tasyum-accent))!important;border-color:var(--tasyum-line)!important;color:#fff!important}
+#app .divider{background:linear-gradient(90deg,transparent,var(--tasyum-highlight),transparent)!important}
+#lock.login-card{background:linear-gradient(150deg,var(--tasyum-panel2),var(--tasyum-bg))!important;border-color:var(--tasyum-line)!important}
+
+
+/* v51: Ana sayfada bağımsız Alış ve Satış kutuları */
+#home .home-shortcuts .home-buy{background:linear-gradient(145deg,#176b43,#0d3d2a)!important;border-color:#56c98b!important;color:#fff!important}
+#home .home-shortcuts .home-sell{background:linear-gradient(145deg,#8b2d3c,#501522)!important;border-color:#e78a92!important;color:#fff!important}
+#home .home-shortcuts .home-buy .shortcut-icon,#home .home-shortcuts .home-sell .shortcut-icon{font-size:32px!important;font-weight:900!important}
+#movement>h2{color:var(--tasyum-highlight)!important}
+
+
+/* v52: ana menü kutuları, üst köşe kontrolleri ve kişisel görünüm */
+header{position:relative;padding-left:54px!important;padding-right:54px!important}
+#exitBtn{left:12px!important;right:auto!important;top:10px!important}
+#settingsTopBtn{position:absolute!important;right:12px!important;left:auto!important;top:10px!important;z-index:6;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;margin:0!important;border-radius:12px!important;font-size:19px!important}
+nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 15px!important}
+nav button{min-height:76px!important;margin:0!important;padding:10px 8px!important;border-radius:15px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;font-size:14px!important;font-weight:700!important;white-space:normal!important;background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;border:1px solid var(--tasyum-line)!important;color:var(--tasyum-fg)!important;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+nav button .menu-icon{font-size:23px;line-height:1.1;color:var(--tasyum-accent)}
+nav button.menu-buy{background:linear-gradient(145deg,#246b4b,#17412f)!important;border-color:#3b9a6c!important}
+nav button.menu-sell{background:linear-gradient(145deg,#79334b,#4b2033)!important;border-color:#a64d6c!important}
+nav button.menu-buy .menu-icon,nav button.menu-sell .menu-icon{color:#fff}
+body{background-color:var(--tasyum-bg)!important;background-attachment:fixed!important}
+@media(max-width:370px){nav{gap:8px!important}nav button{min-height:70px!important;font-size:13px!important}#settingsTopBtn{right:8px!important}#exitBtn{left:8px!important}}
+/* v53: ana menü yazıları biraz büyütüldü; diğer ekranlara dokunulmadı */
+nav button{font-size:16px!important;font-weight:800!important}
+@media(max-width:370px){nav button{font-size:15px!important}}
+
+/* v57: Ana menü başlıkları kutuların tam ortasında, tek satır ve büyük harf */
+#app > nav[aria-label="Ana menü"]{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+#app > nav[aria-label="Ana menü"] > button{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:76px!important;
+  padding:9px 5px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  overflow:hidden!important;
+  text-align:center!important;
+}
+#app > nav[aria-label="Ana menü"] > button > span.menu-icon{
+  display:block!important;
+  position:static!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  font-size:22px!important;
+  line-height:1!important;
+}
+#app > nav[aria-label="Ana menü"] > button > span:not(.menu-icon){
+  display:block!important;
+  position:static!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  font-size:clamp(11px,3.5vw,14px)!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  letter-spacing:-.35px!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  overflow:visible!important;
+}
+@media(max-width:370px){
+  #app > nav[aria-label="Ana menü"] > button{padding-left:3px!important;padding-right:3px!important}
+  #app > nav[aria-label="Ana menü"] > button > span:not(.menu-icon){font-size:11px!important;letter-spacing:-.45px!important}
+}
+
+/* v59: menü başlıkları hafif büyütüldü; kutu yerleşimi korunur */
+#app > nav[aria-label="Ana menü"] > button > span:not(.menu-icon){font-size:17px!important;font-weight:850!important;line-height:1.15!important}
+@media(max-width:370px){#app > nav[aria-label="Ana menü"] > button > span:not(.menu-icon){font-size:16px!important}}
+
+/* v60: Menü ızgarasının display:grid!important kuralı .hidden sınıfını eziyordu.
+   Seçilen bölüm açıldığında menü tamamen kapanır ve sayfada yer kaplamaz. */
+#app > nav[aria-label="Ana menü"].hidden{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#app > nav[aria-label="Ana menü"]:not(.hidden){display:grid!important;visibility:visible!important}
+
+/* v61: Depo stok kartlari tek bir ozet panelinde; urunler satir satir */
+#app #stockSummaryPanel{display:block!important;margin-top:14px!important;padding:10px 14px!important;border:1px solid #d2a34d!important;border-radius:16px!important;background:linear-gradient(145deg,#241137,#120a20)!important;box-shadow:0 8px 22px rgba(0,0,0,.24)!important}
+#app #stockSummaryPanel .stock-cards{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important}
+#app #stockSummaryPanel .stock-card{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:52px!important;margin:0!important;padding:10px 4px!important;border:0!important;border-bottom:1px solid rgba(210,163,77,.28)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;transform:none!important}
+#app #stockSummaryPanel .stock-card-name{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;color:#f4dfad!important;font-size:15px!important;font-weight:800!important;text-align:left!important;overflow-wrap:anywhere!important}
+#app #stockSummaryPanel .stock-card-number{display:inline-block!important;flex:0 0 auto!important;color:#ffe28a!important;font-size:21px!important;line-height:1.1!important;text-align:right!important}
+#app #stockSummaryPanel .stock-card-unit{display:inline-block!important;flex:0 0 auto!important;margin:0 0 0 -6px!important;color:#eadcf7!important;font-size:12px!important}
+#app #stockSummaryPanel .stock-grand-total{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0!important;padding:14px 4px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#f3e5ff!important;text-align:left!important;font-size:15px!important}
+#app #stockSummaryPanel .stock-grand-total strong{display:inline-block!important;margin:0!important;color:#ffe28a!important;font-size:22px!important;white-space:nowrap!important}
+#app #stockSummaryPanel .stock-card:last-child{border-bottom:0!important}
+
+
+/* v62: Tek parça, açılır-kapanır DEPO STOKLARI paneli */
+#app #stockSummaryPanel{margin-top:14px!important;padding:0!important;border:1px solid #7543b5!important;border-radius:18px!important;background:linear-gradient(145deg,#25183b,#171126)!important;box-shadow:0 8px 22px rgba(0,0,0,.24)!important;overflow:hidden!important}
+#app .stock-summary-toggle{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:66px!important;margin:0!important;padding:16px 17px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#f3e5ff!important;box-shadow:none!important;text-align:left!important;font-size:16px!important;font-weight:900!important;letter-spacing:.35px!important}
+#app .stock-summary-heading{display:flex;align-items:center;gap:11px}
+#app .stock-summary-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:linear-gradient(145deg,#7543b5,#482477);color:#f0dfff;font-size:20px}
+#app .stock-summary-chevron{color:#d6a8ff;font-size:27px;line-height:1;transition:transform .18s ease}
+#app .stock-summary-toggle[aria-expanded="true"] .stock-summary-chevron{transform:rotate(180deg)}
+#app .stock-summary-content{padding:0 15px 12px;border-top:1px solid rgba(180,130,230,.24)}
+#app .stock-summary-hint{margin:12px 2px 7px;color:#c7b5dc!important;line-height:1.45}
+#app #stockSummaryPanel .stock-cards{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important}
+#app #stockSummaryPanel .stock-card{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:52px!important;margin:0!important;padding:10px 3px!important;border:0!important;border-bottom:1px solid rgba(180,130,230,.22)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;transform:none!important}
+#app #stockSummaryPanel .stock-card-name{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;color:#f0e5ff!important;font-size:15px!important;font-weight:800!important;text-align:left!important;overflow-wrap:anywhere!important}
+#app #stockSummaryPanel .stock-card-number{display:inline-block!important;flex:0 0 auto!important;color:#e0c4ff!important;font-size:21px!important;line-height:1.1!important;text-align:right!important}
+#app #stockSummaryPanel .stock-card-unit{display:inline-block!important;flex:0 0 auto!important;margin:0 0 0 -6px!important;color:#d5c3e9!important;font-size:12px!important}
+#app #stockSummaryPanel .stock-grand-total{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0!important;padding:14px 3px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#f3e5ff!important;text-align:left!important;font-size:15px!important;font-weight:800!important}
+#app #stockSummaryPanel .stock-grand-total strong{display:inline-block!important;margin:0!important;color:#e0c4ff!important;font-size:22px!important;white-space:nowrap!important}
+#app #stockSummaryPanel .stock-card:last-child{border-bottom:0!important}
+
+
+
+/* v65: Stok hareketleri, depo stoklarıyla aynı görünümlü ayrı açılır-kapanır kutu */
+#app #historyCard.stock-history-section{
+  display:block!important;
+  margin:14px 0 0!important;
+  padding:0!important;
+  border:1px solid #7543b5!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#25183b,#171126)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.24)!important;
+  overflow:hidden!important;
+}
+#app #historyCard .history-summary-toggle{min-height:66px!important}
+#app #historyCard .history-summary-content{padding:14px 15px 12px!important}
+#app #historyCard .history-summary-content select,
+#app #historyCard .history-summary-content input{
+  width:100%!important;
+  margin:0 0 9px!important;
+}
+#app #historyCard #historyList{
+  margin-top:8px!important;
+  color:#eee2fa!important;
+}
+#app #historyCard #historyList .muted{color:#c7b5dc!important;}
+
+
+/* v67: Stok kutusu açıldığında uygulamada yalnızca seçilen kutu görünür */
+#app.stock-focus > nav[aria-label="Ana menü"],
+#app.stock-focus > #sectionBack,
+#app.stock-focus > #products,
+#app.stock-focus > #movement,
+#app.stock-focus > #home,
+#app.stock-focus > #customers,
+#app.stock-focus > #wholesalers,
+#app.stock-focus > #personnel,
+#app.stock-focus > #expenses,
+#app.stock-focus > #settings{display:none!important}
+#app.stock-focus #dashboard{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#app.stock-focus #dashboard > :not(#stockSummaryPanel):not(#historyCard){display:none!important}
+#app.stock-focus #stockSummaryPanel,
+#app.stock-focus #historyCard{width:100%!important;margin:0!important}
+#app.stock-focus-summary #historyCard,
+#app.stock-focus-history #stockSummaryPanel{display:none!important}
+#app .stock-summary-panel.hidden,
+#app .stock-history-section.hidden{display:none!important}
+
+/* v69: ana ekran görsel tasarımının uygulamaya aktarılması */
+body{background:radial-gradient(ellipse at 50% 0%,#3b1764 0%,#160626 46%,#090313 100%)!important}
+header{background:linear-gradient(120deg,#18052f,#260849 55%,#10031f)!important;border-bottom:2px solid #d9a52b!important;box-shadow:0 7px 24px #0008!important}
+header .brand-lockup, .headerbar{justify-content:center!important}
+header h1{color:#ffd65a!important;text-shadow:0 2px 10px #e9a80055!important}
+#exitBtn,#settingsTopBtn{background:linear-gradient(145deg,#7130ad,#3a0d70)!important;border:1px solid #d6a83b!important;border-radius:16px!important;color:#fff!important;box-shadow:0 4px 12px #0006!important}
+#app>.card:first-child{border:1px solid #d6a52b!important;box-shadow:0 9px 24px #0007!important}
+#home .hero-line{height:4px;width:70%;border-radius:8px;background:linear-gradient(90deg,#f5c52d,transparent);margin:2px 0 10px}
+#app nav[aria-label="Ana menü"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:16px 0 18px!important}
+#app nav[aria-label="Ana menü"] button{min-height:88px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:10px 7px!important;border:2px solid #e6b83c!important;border-radius:19px!important;background:linear-gradient(145deg,#4b167d,#1b0635)!important;color:#fff!important;text-align:center!important;font-size:14px!important;font-weight:800!important;box-shadow:0 6px 14px #0007,inset 0 1px 0 #ffffff22!important}
+#app nav[aria-label="Ana menü"] button:before{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;font-size:28px!important;color:#ffdc61!important}
+#app nav[aria-label="Ana menü"] button:active{transform:scale(.98)}
+
+
+/* v69 ek düzenlemeler: haftalık yedekleme hatırlatıcısı */
+#weeklyBackupOverlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,12,.82)}
+#weeklyBackupDialog{width:100%;max-width:390px;padding:22px;border-radius:20px;background:var(--tasyum-panel,#211a32);border:1px solid var(--tasyum-line,#65459a);box-shadow:0 18px 60px #0009;text-align:center}
+#weeklyBackupDialog h2{font-size:20px!important;color:var(--tasyum-accent,#c4a5ff)!important;margin:0 0 10px}
+#weeklyBackupDialog p{font-size:15px!important;line-height:1.55;color:var(--tasyum-fg,#fff)}
+#weeklyBackupDialog button{width:100%;margin-top:9px}
+
+
+/* v72: Hareket geçmişi açıldığında yalnızca bu kutu görünür; kayıtlar kutu içinde kayar. */
+#app #historyCard #historyList>div{font-size:14px!important;line-height:1.5!important;padding:12px 13px!important}
+#app #historyCard #historyList .history-record-type{font-size:15px!important;line-height:1.4!important}
+#app #historyCard #historyList .history-record-detail{font-size:14px!important;line-height:1.5!important}
+#app #historyCard #historyList .history-record-date{font-size:12px!important;line-height:1.4!important}
+#app #historyCard #historyList .record-actions button{font-size:12px!important;min-height:33px!important;height:33px!important}
+body:has(#app.stock-focus-history){overflow:hidden!important;height:100dvh!important}
+#app.stock-focus-history{height:calc(100dvh - 100px)!important;max-height:calc(100dvh - 100px)!important;overflow:hidden!important;}
+#app.stock-focus-history #dashboard{height:100%!important;max-height:100%!important;overflow:hidden!important;}
+#app.stock-focus-history #historyCard{display:flex!important;flex-direction:column!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;}
+#app.stock-focus-history #historySummaryContent:not(.hidden){display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;}
+#app.stock-focus-history #historySummaryContent #historyList{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding-bottom:8px!important;}
+</style>
+<link rel="manifest" href="./manifest.json">
+
+<style id="tasyum-reference-design">
+:root{--tasyum-font-family:Arial, sans-serif}
+html,body{background:#050914!important;color:#fff}
+body,body *{font-family:var(--tasyum-font-family,Arial,sans-serif)!important}
+header{background:linear-gradient(110deg,#07182f,#102b50 55%,#07182f)!important;border-bottom:2px solid #c99a45!important;box-shadow:0 5px 18px #0009}
+h1,.brand-copy h1{color:#ffdc83!important;text-shadow:0 2px 4px #000}
+header p,.brand-copy p{color:#f7dfaa!important}
+main{max-width:760px!important;padding:12px!important}
+#lock.login-card{max-width:460px!important;padding:16px 14px 18px!important;margin:12px auto 18px!important;border:2px solid #b9873c!important;border-radius:27px!important;background:linear-gradient(155deg,#071a36 0%,#10274b 48%,#06152c 100%)!important;box-shadow:0 0 0 3px #d6b36a33,inset 0 0 28px #0009,0 14px 32px #000b!important;text-align:center!important}
+.login-brand{margin:2px 0 10px!important;gap:3px!important}
+.login-egg{display:none!important}
+.login-brand h2{font-family:Georgia,serif!important;font-size:clamp(25px,6vw,34px)!important;font-style:italic!important;font-weight:900!important;letter-spacing:1px!important;color:#f8d779!important;text-shadow:0 2px 2px #000,0 0 12px #d59b37!important}
+.login-brand p{font-family:Georgia,serif!important;color:#ffe4a0!important;font-size:14px!important;font-weight:700!important}
+.login-farm-art{height:clamp(145px,43vw,205px);width:100%;margin:7px 0 12px;border:2px solid #bd914a;border-radius:17px;background-image:url("data:image/jpeg;base64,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");background-size:cover;background-position:center 54%;box-shadow:inset 0 -18px 28px #06152b66,0 4px 12px #0008}
+.login-title{border:1px solid #bd914a!important;border-radius:18px 18px 0 0!important;background:linear-gradient(120deg,#10284c,#07152d)!important;padding:13px 8px 8px!important;margin:0 0 5px!important;color:#fff!important;font-size:20px!important}
+#lock .muted{color:#e7d9bd!important}
+#lock input:not([type=checkbox]){background:#07152c!important;border:1.5px solid #d4a451!important;border-radius:12px!important;color:#fff!important;min-height:48px!important;box-shadow:inset 0 2px 6px #0008}
+#lock button{background:linear-gradient(180deg,#ffe49a,#d99b35 55%,#a96b1b)!important;color:#1b1720!important;border:1px solid #ffe3a0!important;border-radius:16px!important;font-weight:900!important;box-shadow:0 3px 8px #0008!important}
+#lock button.secondary{background:linear-gradient(120deg,#0c2344,#172f53)!important;color:#ffe5a6!important;border:1px solid #c89b4c!important}
+#app{background:transparent!important}
+#app #dashboard{background:linear-gradient(150deg,#071a35,#10294b 55%,#07162e)!important;border:2px solid #bd914a!important;border-radius:20px!important;box-shadow:0 8px 20px #0008!important}
+#clock{color:#fff0c5!important;font-weight:800!important;border:1px solid #bd914a;border-radius:13px;padding:11px;background:#09172e;text-align:center;margin-bottom:12px}
+#dashboard h2{color:#ffdc83!important}
+nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 0 13px!important}
+nav button{min-height:82px!important;padding:9px 5px!important;margin:0!important;border:2px solid #bd914a!important;border-radius:17px!important;background:linear-gradient(145deg,#173b68,#0b1d39 70%,#07152b)!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff25,0 4px 9px #0008!important;font-size:15px!important;font-weight:900!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:normal!important}
+nav button .menu-icon{display:block!important;font-size:28px!important;line-height:1.1!important;color:#ffdc83!important}
+nav button.menu-buy{background:linear-gradient(145deg,#173d69,#0b1b35)!important}
+nav button.menu-sell{background:linear-gradient(145deg,#173d69,#0b1b35)!important}
+#app>.card,#app>section.card,#app>#historyCard,#app>#home,#app>#products,#app>#movement,#app>#customers,#app>#wholesalers,#app>#personnel,#app>#expenses{border-color:#a77b3e!important}
+#app .stock-summary-toggle{border:1.5px solid #c99a45!important;background:linear-gradient(110deg,#172f51,#09182f)!important;color:#ffe5a4!important}
+@media(max-width:380px){main{padding:8px!important}nav{gap:6px!important}nav button{min-height:74px!important;font-size:13px!important}}
+
+
+/* TAŞYUM STOK - hazır tema renklerini ana menü kutularına da uygula */
+#app > nav[aria-label="Ana menü"] button{
+  background:linear-gradient(145deg,var(--tasyum-panel2),var(--tasyum-panel))!important;
+  color:var(--tasyum-fg)!important;
+  border:1px solid var(--tasyum-line)!important;
+  border-left:3px solid var(--tasyum-accent)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.22)!important;
+}
+#app > nav[aria-label="Ana menü"] button .menu-icon{
+  background:linear-gradient(145deg,var(--tasyum-accent),var(--tasyum-accent2))!important;
+  color:#fff!important;
+  border-color:var(--tasyum-accent)!important;
+}
+#app > nav[aria-label="Ana menü"] button:before{
+  background:linear-gradient(145deg,var(--tasyum-accent),var(--tasyum-accent2))!important;
+}
+#app > nav[aria-label="Ana menü"] button:after{color:var(--tasyum-accent)!important}
+#exitBtn{cursor:pointer!important;z-index:20!important;pointer-events:auto!important}
+
+</style>
+<style id="tasyum-coop-prices-style">
+/* TAŞYUM STOK: haftalık kooperatif fiyatları paneli */
+#app #coopPricesPanel{display:block!important;margin:14px 0 0!important;padding:0!important;border:1px solid var(--tasyum-line,#7543b5)!important;border-radius:18px!important;background:linear-gradient(145deg,var(--tasyum-panel2,#25183b),var(--tasyum-panel,#171126))!important;box-shadow:0 8px 22px rgba(0,0,0,.24)!important;overflow:hidden!important}
+#app #coopPricesPanel .coop-prices-toggle{min-height:66px!important;color:var(--tasyum-fg,#f3e5ff)!important}
+#app #coopPricesPanel .stock-summary-icon{background:linear-gradient(145deg,var(--tasyum-accent,#7543b5),var(--tasyum-accent2,#482477))!important;color:#fff!important}
+#app #coopPricesPanel .stock-summary-chevron{color:var(--tasyum-accent,#d6a8ff)!important}
+#app #coopPricesPanel .coop-prices-content{display:block;padding:14px 15px 14px!important;border-top:1px solid var(--tasyum-line,#7543b5)!important}
+#app #coopPricesPanel .coop-prices-hint,#app #coopPricesPanel #coopPriceMessage{color:var(--tasyum-muted,#c7b5dc)!important;line-height:1.45}
+#app #coopPricesPanel label{display:block;margin:8px 0 6px;color:var(--tasyum-fg,#fff)!important;font-weight:700}
+#app #coopPricesPanel input[type=date],#app #coopPricesPanel .coop-price-input{width:100%!important;min-width:0!important;margin:0 0 10px!important;background:var(--tasyum-field,#100d1b)!important;color:var(--tasyum-fg,#fff)!important;border:1px solid var(--tasyum-line,#65459a)!important;border-radius:10px!important;padding:11px!important}
+#app #coopPricesPanel .coop-week-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:4px 0 12px}
+#app #coopPricesPanel .coop-week-nav button{font-size:12px!important;padding:9px 5px!important;min-width:0!important;background:var(--tasyum-panel2,#2d1b49)!important;border:1px solid var(--tasyum-line,#65459a)!important;color:var(--tasyum-fg,#fff)!important}
+#app #coopPricesPanel .coop-week-label{padding:11px 12px;margin:8px 0;border-radius:10px;background:var(--tasyum-panel2,#2d1b49);border:1px solid var(--tasyum-line,#65459a);color:var(--tasyum-fg,#fff);font-weight:800;text-align:center}
+#app #coopPricesPanel .coop-price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.8fr);gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--tasyum-line,#65459a)}
+#app #coopPricesPanel .coop-price-name{font-weight:800;color:var(--tasyum-fg,#fff);overflow-wrap:anywhere}
+#app #coopPricesPanel .coop-price-field{position:relative}
+#app #coopPricesPanel .coop-price-field span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--tasyum-muted,#c7b5dc);pointer-events:none}
+#app #coopPricesPanel .coop-price-input{padding-right:30px!important;margin:0!important;text-align:right;font-weight:800}
+#app #coopPricesPanel #saveCoopPricesBtn{margin-top:14px!important;width:100%!important;background:linear-gradient(120deg,var(--tasyum-accent2,#6d3be8),var(--tasyum-accent,#9b6cff))!important;color:#fff!important}
+#app .coop-prices-panel.hidden{display:none!important}
+#app.stock-focus #dashboard > :not(#stockSummaryPanel):not(#coopPricesPanel):not(#historyCard){display:none!important}
+#app.stock-focus #stockSummaryPanel,#app.stock-focus #coopPricesPanel,#app.stock-focus #historyCard{width:100%!important;margin:0!important}
+#app.stock-focus-summary #coopPricesPanel,#app.stock-focus-summary #historyCard,#app.stock-focus-coop #stockSummaryPanel,#app.stock-focus-coop #historyCard,#app.stock-focus-history #stockSummaryPanel,#app.stock-focus-history #coopPricesPanel{display:none!important}
+#app.stock-focus-coop > nav[aria-label="Ana menü"],#app.stock-focus-coop > #sectionBack{display:none!important}
+@media(max-width:370px){#app #coopPricesPanel .coop-week-nav{gap:4px}#app #coopPricesPanel .coop-week-nav button{font-size:11px!important}}
+
+/* v71: Stok Hareketleri Geçmişi yazıları biraz büyütüldü; diğer alanlara uygulanmaz. */
+#app #historyCard #historyList>div{font-size:13px!important;line-height:1.45!important;padding:11px 12px!important}
+#app #historyCard #historyList .history-record-type{font-size:14px!important;line-height:1.35!important}
+#app #historyCard #historyList .history-record-detail{font-size:13px!important;line-height:1.45!important}
+#app #historyCard #historyList .history-record-date{display:inline-block;font-size:11px!important;line-height:1.35!important;margin-top:3px!important}
+#app #historyCard #historyList .record-actions{display:flex!important;gap:8px!important;margin-top:8px!important}
+#app #historyCard #historyList .record-actions button{min-height:31px!important;height:31px!important;padding:6px 12px!important;font-size:11px!important;line-height:1!important;border-radius:8px!important;flex:0 1 auto!important}
+/* Kooperatif fiyatları kutusu arayüzden kaldırıldı. */
+#app #coopPricesPanel{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<button class="secondary" id="exitBtn" onclick="logout()" aria-label="Çıkış" title="Çıkış">↩</button><button class="secondary" id="settingsTopBtn" onclick="show('settings')" aria-label="Ayarlar" title="Ayarlar">⚙</button><div class="headerbar"><div class="brand-lockup"><div class="egg-logo" aria-hidden="true"><span></span></div><div class="brand-copy"><h1>TAŞYUM STOK</h1><p>Yumurta stok takip sistemi</p></div></div></div>
+</header>
+<main>
+<section id="lock" class="card login-card">
+<div class="login-brand"><div class="egg-logo login-egg" aria-hidden="true"><span></span></div><h2>TAŞYUM STOK</h2><p>Yumurta Stok Takip Sistemi</p></div>
+<div class="login-farm-art" role="img" aria-label="Çiftlikte tavuk ve yumurta sepeti"></div>
+<h2 class="login-title">Güvenli Giriş</h2>
+<p class="muted">İlk kullanımda 4-12 karakterli, harf ve rakam içeren PIN belirleyin.</p>
+<input id="pin" type="password" inputmode="text" maxlength="12" autocomplete="off" placeholder="4-12 karakter (harf + rakam)">
+<label class="muted"><input id="remember" type="checkbox" style="width:auto"> Beni Hatırla</label>
+<button onclick="login()">Giriş / PIN Oluştur</button>
+<p id="lockMsg" class="muted"></p>
+<div class="divider"></div>
+<input id="recoveryInput" type="password" autocomplete="off" placeholder="Kurtarma kodu">
+<input id="recoveryNewPin" type="password" maxlength="12" autocomplete="new-password" placeholder="Yeni PIN (harf + rakam)">
+<button class="secondary" onclick="recoverPin()">Kurtarma koduyla PIN yenile</button>
+<p id="recoveryMsg" class="muted"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card" id="dashboard">
+<div id="clock" class="muted"></div>
+<h2>Genel Durum</h2>
+<div class="grid">
+<div class="stat"><small>Toplam koli</small><strong id="total">0</strong></div>
+<div class="stat"><small>Günlük satış (koli)</small><strong id="daily">0</strong></div>
+</div>
+<div class="divider"></div>
+<div class="stock-summary-panel" id="stockSummaryPanel">
+  <button class="stock-summary-toggle" id="stockSummaryToggle" type="button" aria-expanded="false" aria-controls="stockSummaryContent" onclick="toggleStockSummary()">
+    <span class="stock-summary-heading"><span class="stock-summary-icon" aria-hidden="true">▤</span><span>DEPO STOKLARI</span></span>
+    <span class="stock-summary-chevron" id="stockSummaryChevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="stock-summary-content hidden" id="stockSummaryContent">
+    <p class="muted stock-summary-hint">Ürün çeşidine dokunarak alış ve satış geçmişini görüntüleyin.</p>
+    <div class="stock-cards" id="dashboardStockList"></div>
+    <div class="stock-grand-total" id="dashboardGrandTotal"></div>
+  </div>
+</div>
+<div class="stock-history-section" id="historyCard">
+  <button class="stock-summary-toggle history-summary-toggle" id="historySummaryToggle" type="button" aria-expanded="false" aria-controls="historySummaryContent" onclick="toggleHistorySummary()">
+    <span class="stock-summary-heading"><span class="stock-summary-icon" aria-hidden="true">↕</span><span>STOK HAREKETLERİ GEÇMİŞİ</span></span>
+    <span class="stock-summary-chevron" id="historySummaryChevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="stock-summary-content history-summary-content hidden" id="historySummaryContent">
+    <select id="historyProduct" onchange="render()"><option value="">Tüm Ürünler</option></select>
+    <input id="historyDate" type="date" onchange="render()" placeholder="Tarih seçin">
+    <div id="historyList"><p class="muted">Henüz işlem bulunmuyor.</p></div>
+  </div>
+</div>
+<div id="productDetailHistory" class="hidden"></div>
+</div>
+
+<nav aria-label="Ana menü">
+<button class="menu-home" onclick="show('home')"><span class="menu-icon">🏠</span><span>ANA<br>SAYFA</span></button>
+<button onclick="show('products')"><span class="menu-icon">🧺</span><span>ÜRÜNLER</span></button>
+<button class="menu-buy" onclick="openMovement('in')"><span class="menu-icon">🛒⬇️</span><span>ALIŞ</span></button>
+<button class="menu-sell" onclick="openMovement('out')"><span class="menu-icon">🛒⬆️</span><span>SATIŞ</span></button>
+<button onclick="show('customers')"><span class="menu-icon">👨‍👩‍👧‍👦</span><span>MÜŞTERİLER</span></button>
+<button onclick="show('wholesalers')"><span class="menu-icon">🚚</span><span>TOPTANCILAR</span></button>
+<button onclick="show('personnel')"><span class="menu-icon">👨‍🌾</span><span>PERSONEL</span></button>
+<button onclick="show('expenses')"><span class="menu-icon">🪙</span><span>MASRAFLAR</span></button>
+</nav>
+<div id="sectionBack" class="hidden"><button class="secondary" type="button" onclick="show('home')">← Ana Sayfa</button></div>
+
+<div id="personnel" class="card hidden">
+<h2>Personel Yönetimi</h2>
+<p class="muted">Personel maaşlarını, yapılan ödemeleri ve kalan bakiyeleri takip edin.</p>
+<input id="empName" placeholder="Adı soyadı">
+<input id="empPhone" type="tel" placeholder="Telefon">
+<input id="empAddress" placeholder="Adres">
+<input id="empSalary" type="number" min="0" step="0.01" placeholder="Maaş (₺)">
+<input id="empPaid" type="number" min="0" step="0.01" placeholder="Verilen / ödenen (₺)">
+<label class="muted" for="empMethod">Ödeme şekli</label>
+<select id="empMethod"><option value="Nakit">Nakit</option><option value="Banka / EFT">Banka / EFT</option><option value="Kart">Kart</option><option value="Diğer">Diğer</option></select>
+<button onclick="savePersonnel()">Personeli Kaydet</button>
+<div id="personnelMessage" class="muted"></div>
+<div class="divider"></div><h2>Personel Listesi</h2>
+<div id="personnelList"></div>
+<div class="divider"></div><h2>İşlem Geçmişi</h2><div id="personnelHistory"></div>
+</div>
+
+<div id="home" class="hidden"></div>
+
+<div id="products" class="card hidden">
+<h2>Ürün Tanımlama</h2>
+<input id="pname" placeholder="Ürün adı (Örn. KLAVUZ)">
+<p class="muted">Başlangıç stok miktarları</p>
+<label class="muted">Açık yumurta adedi</label>
+<input id="pLoose" type="number" min="0" value="0" placeholder="Açık yumurta">
+<label class="muted">20'li koli sayısı</label>
+<input id="p20" type="number" min="0" value="0" placeholder="20'li koli">
+<label class="muted">30'lu koli sayısı</label>
+<input id="p30" type="number" min="0" value="0" placeholder="30'lu koli">
+<button onclick="addProduct()">Ürünü Kaydet</button>
+<div id="productList"></div>
+</div>
+
+<div id="movement" class="card hidden">
+<h2>Alış / Satış</h2>
+<input type="hidden" id="kind" value="in">
+<div id="purchasePartyFields">
+<label class="muted" for="movementWholesaler">2. Kimden alındı? (Toptancı)</label>
+<select id="movementWholesaler"><option value="">Toptancı seçin</option></select>
+</div>
+<div id="salePartyFields" class="hidden">
+<label class="muted" for="movementCustomer">2. Kime satıldı? (Müşteri)</label>
+<select id="movementCustomer"><option value="">Müşteri seçin</option></select>
+</div>
+<label class="muted" for="which">3. Ürün</label>
+<select id="which"></select>
+<label class="muted">4. Ambalaj</label>
+<div class="movement-static">Koli</div>
+<label class="muted" for="package">5. Koli tipi</label>
+<select id="package"><option value="20">20'li</option><option value="30">30'lu</option></select>
+<label class="muted" for="packageType">6. Paket durumu</label>
+<select id="packageType"><option value="packaged">Paketli</option><option value="carton">Paketsiz</option></select>
+<label class="muted" for="qty">7. Koli miktarı</label>
+<input id="qty" type="number" min="1" step="1" inputmode="numeric" placeholder="Koli miktarını girin">
+<label class="muted" for="movementUnitPrice">Birim koli fiyatı (₺) – isteğe bağlı</label>
+<input id="movementUnitPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Birim koli fiyatı">
+<button onclick="moveStock()">İşlemi Kaydet</button>
+<p id="message" class="muted"></p>
+</div>
+
+<div id="customers" class="card hidden">
+<h2>Müşteriler</h2>
+<div class="customer-fields">
+<label class="muted" for="cname">Adı Soyadı</label>
+<input id="cname" placeholder="Adı Soyadı">
+<label class="muted" for="cphone">Tel No</label>
+<input id="cphone" type="tel" placeholder="Telefon numarası">
+<label class="muted" for="caddress">Adres</label>
+<input id="caddress" placeholder="Adres">
+<label class="muted" for="cdescription">Açıklama</label>
+<input id="cdescription" placeholder="Müşteri açıklaması / notu">
+<p class="muted">Borç ve ödemeler, alış ve ödeme işlemleri eklendikçe otomatik hesaplanır.</p>
+</div>
+<button class="customer-save" onclick="addCustomer()">Müşteriyi Kaydet</button>
+<p id="customerMessage" class="muted"></p>
+<div class="divider"></div>
+<div id="customerList"><p class="muted">Henüz müşteri kaydı yok.</p></div>
+</div>
+
+<div id="wholesalers" class="card hidden">
+<h2>Toptancılar</h2>
+<p class="muted">Toptancı bilgilerini ve ürün, iade, alacak ve ödeme işlemlerini buradan takip edin.</p>
+<label class="muted" for="wname">Ad Soyad</label><input id="wname" placeholder="Ad Soyad">
+<label class="muted" for="wphone">Telefon</label><input id="wphone" type="tel" placeholder="Telefon numarası">
+<label class="muted" for="wcompany">Firma</label><input id="wcompany" placeholder="Firma adı">
+<button class="customer-save" id="wholesalerSave" onclick="addWholesaler()">Toptancıyı Kaydet</button>
+<p id="wholesalerMessage" class="muted"></p>
+<div class="divider"></div>
+<div id="wholesalerList"><p class="muted">Henüz toptancı kaydı yok.</p></div>
+</div>
+
+
+
+<div id="expenses" class="card hidden">
+<h2>💸 Gelir ve Masraf Takibi</h2>
+<p class="muted">Alınan paraları, verilen avansları ve ödenen işletme giderlerini ayrı ayrı kaydedin.</p>
+<div class="expense-summary">
+ <div class="stat"><small>Alınan</small><strong id="expenseIncomeTotal">0,00 ₺</strong></div>
+ <div class="stat"><small>Verilen</small><strong id="expenseGivenTotal">0,00 ₺</strong></div>
+ <div class="stat"><small>Ödenen</small><strong id="expensePaidTotal">0,00 ₺</strong></div>
+</div>
+<div class="divider"></div>
+<h2>Yeni Kayıt</h2>
+<label class="muted" for="expenseType">İşlem türü</label>
+<select id="expenseType"><option value="Alınan">Alınan para (gelir / tahsilat)</option><option value="Verilen">Verilen para (avans / emanet)</option><option value="Ödenen">Ödenen masraf</option></select>
+<label class="muted" for="expenseCategory">Kategori</label>
+<select id="expenseCategory" onchange="toggleFuelFields()"><option>Yakıt</option><option>Tamir</option><option>Servis / Bakım</option><option>Sigorta</option><option>Yem</option><option>Elektrik</option><option>Su</option><option>Kira</option><option>Personel / Maaş</option><option>Nakliye / Yol</option><option>Ambalaj / Koli</option><option>Vergi / Resmî gider</option><option>Telefon / İnternet</option><option>Temizlik</option><option>Alınan ödeme / Tahsilat</option><option>Avans / Emanet</option><option>Diğer</option></select>
+<div id="fuelFields" class="hidden">
+ <label class="muted" for="fuelLiters">Yakıt miktarı (litre)</label>
+ <input id="fuelLiters" type="number" min="0.01" step="0.01" placeholder="Örn. 45 litre" oninput="updateFuelAmount()">
+ <label class="muted" for="fuelUnitPrice">Litre fiyatı (₺)</label>
+ <input id="fuelUnitPrice" type="number" min="0.01" step="0.01" placeholder="Örn. 43,50 ₺" oninput="updateFuelAmount()">
+ <p class="muted" id="fuelCalculation">Toplam yakıt tutarı otomatik hesaplanır.</p>
+</div>
+<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Tutar (₺)">
+<input id="expenseParty" placeholder="İlgili kişi / firma (isteğe bağlı)">
+<input id="expenseNote" placeholder="Açıklama (isteğe bağlı)">
+<label class="muted" for="expenseMethod">Ödeme yöntemi</label>
+<select id="expenseMethod"><option>Nakit</option><option>Banka / EFT</option><option>Kart</option><option>Çek</option><option>Diğer</option></select>
+<button onclick="addExpense()">Kaydı Ekle</button>
+<p id="expenseMessage" class="muted"></p>
+<div class="divider"></div>
+<h2>Kayıt Geçmişi</h2>
+<label class="muted" for="expenseFilter">Kayıtları filtrele</label>
+<select id="expenseFilter" onchange="renderExpenses()"><option value="Tümü">Tüm kayıtlar</option><option>Alınan</option><option>Verilen</option><option>Ödenen</option></select>
+<div id="expenseList"><p class="muted">Henüz gelir veya masraf kaydı yok.</p></div>
+</div>
+
+<div id="settings" class="card hidden">
+<h2>Ayarlar</h2>
+<h2>Görünüm</h2>
+<label class="muted" for="themeMode">Tema</label>
+<select id="themeMode" onchange="updateSetting('mode',this.value)"><option value="dark">Koyu</option><option value="light">Açık</option><option value="auto">Otomatik</option></select>
+<label class="muted" for="themePreset">Hazır tema seçimi</label>
+<select id="themePreset" onchange="updateSetting('preset',this.value)"><option value="violet">Mor Gece</option><option value="ocean">Okyanus Mavisi</option><option value="forest">Orman Yeşili</option><option value="sunset">Gün Batımı</option><option value="rose">Gül Kurusu</option><option value="slate">Modern Gri</option><option value="gold">Altın Gece</option><option value="ruby">Yakut Kırmızısı</option><option value="teal">Turkuaz Gece</option><option value="indigo">Gece İndigosu</option><option value="coffee">Kahve Tonları</option><option value="emerald">Zümrüt</option><option value="berry">Böğürtlen</option></select>
+<label class="muted" for="accentColor">Renk seçimi</label>
+<select id="accentColor" onchange="updateSetting('accent',this.value)"><option value="#2563eb">Mavi</option><option value="#16a34a">Yeşil</option><option value="#9b6cff">Mor (Viyole)</option><option value="#dc2626">Kırmızı</option><option value="#ea580c">Turuncu</option><option value="#0891b2">Turkuaz</option><option value="#db2777">Pembe</option><option value="#64748b">Gri</option><option value="#a16207">Altın</option><option value="#fb7185">Mercan</option><option value="#2dd4bf">Nane</option><option value="#818cf8">Lavanta Mavisi</option><option value="#d6a56d">Bronz</option><option value="#a3e635">Limon Yeşili</option><option value="#e879f9">Fuşya</option><option value="#f97316">Kehribar</option></select>
+<label class="muted" for="fontSize">Yazı boyutu</label>
+<select id="fontSize" onchange="updateSetting('fontSize',this.value)"><option value="14">Küçük</option><option value="16">Normal</option><option value="18">Büyük</option><option value="20">Çok büyük</option><option value="22">Ekstra büyük</option></select>
+<label class="muted" for="fontWeight">Yazı kalınlığı</label>
+<select id="fontWeight" onchange="updateSetting('fontWeight',this.value)"><option value="400">Normal punto</option><option value="700">Kalın punto</option></select>
+<label class="muted" for="wallColor">Düz duvar rengi</label>
+<select id="wallColor" onchange="updateSetting('wallColor',this.value)">
+<option value="">Tema rengi</option><option value="#000000">Siyah</option><option value="#101b33">Lacivert</option><option value="#343a40">Füme</option><option value="#123b2a">Yeşil</option><option value="#4a1827">Bordo</option><option value="#3b2a1d">Kahverengi</option><option value="#0b3435">Petrol yeşili</option>
+</select>
+<label class="muted" for="wallpaperStyle">Duvar kâğıdı</label>
+<select id="wallpaperStyle" onchange="updateSetting('wallpaper',this.value)"><option value="none">Düz arka plan</option><option value="aurora">Mor aurora</option><option value="nebula">Galaksi</option><option value="midnight">Gece mavisi</option><option value="emerald">Zümrüt dalgası</option><option value="sunrise">Gün doğumu</option><option value="geometry">Geometrik çizgiler</option></select>
+<label class="muted" for="fontFamily">Yazı karakteri</label>
+<select id="fontFamily" onchange="updateSetting('fontFamily',this.value)"><option value="Arial, Helvetica, sans-serif">Arial</option><option value="Verdana, Geneva, sans-serif">Verdana</option><option value="Tahoma, Geneva, sans-serif">Tahoma</option><option value="Trebuchet MS, sans-serif">Trebuchet MS</option><option value="Georgia, serif">Georgia</option><option value="Times New Roman, serif">Times New Roman</option><option value="Courier New, monospace">Courier New</option><option value="system-ui, -apple-system, sans-serif">Sistem yazı tipi</option></select>
+<div class="divider"></div>
+<h2>Güvenlik</h2>
+<label class="muted" for="pinRequired" style="display:flex;align-items:center;gap:10px;padding:10px 0">
+ <input id="pinRequired" type="checkbox" style="width:auto;min-width:20px" onchange="setPinRequirement(this.checked)">
+ <span>Uygulama açılışında PIN iste</span>
+</label>
+<p class="muted">Kapattığınızda uygulama PIN sormadan açılır. PIN ve kurtarma kodunuz silinmez. Yeniden açtığınızda kayıtlı PIN tekrar istenir.</p>
+<label class="muted" for="oldPin">Mevcut PIN</label><input id="oldPin" type="password" inputmode="text" maxlength="12" autocomplete="off" placeholder="Mevcut PIN">
+<label class="muted" for="newPin">Yeni PIN (4-12 karakter, harf + rakam)</label><input id="newPin" type="password" inputmode="text" maxlength="12" autocomplete="off" placeholder="Yeni PIN: harf ve rakam">
+<button class="secondary" onclick="changePin()">PIN'i Değiştir</button><p id="pinMessage" class="muted"></p>
+<div class="divider"></div>
+<h2>Güvenlik ve Yedekleme</h2>
+<p class="muted">Önce kurtarma kodu oluşturup güvenli bir yere yazın. Şifreli yedek dosyasını indirdikten sonra iPhone Dosyalar'a kaydedip Google Drive uygulamasından Drive'a yükleyebilirsiniz.</p>
+<button class="secondary" onclick="createRecoveryCode()">Kurtarma kodu oluştur</button>
+<p id="recoveryCodeDisplay" class="muted"></p>
+<label class="muted" for="backupPass">Yedekleme parolası (en az 8 karakter)</label>
+<input id="backupPass" type="password" autocomplete="new-password" placeholder="Yedekleme parolası">
+<button class="secondary" onclick="secureBackup()">Şifreli yedek oluştur</button>
+<label class="muted" for="restoreFile">Şifreli yedek dosyasını seç</label>
+<input id="restoreFile" type="file" accept="application/json,.json,.tasyum">
+<label class="muted" for="restorePass">Yedekleme parolası</label>
+<input id="restorePass" type="password" autocomplete="current-password" placeholder="Yedeği açma parolası">
+<button onclick="restoreSecureBackup()">Yedeği çöz ve geri yükle</button>
+<p id="restoreMessage" class="muted"></p>
+<div class="divider"></div>
+<h2>İşlem Yönetimi</h2>
+<button class="secondary" onclick="undoLastMove()">Son İşlemi Geri Al</button>
+</div>
+</section>
+</main>
+
+<script>
+function askBeforeDelete(message,onYes){
+ const old=document.getElementById("deleteConfirmOverlay");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.id="deleteConfirmOverlay";overlay.className="confirm-overlay";
+ const box=document.createElement("div");box.className="confirm-box";
+ const title=document.createElement("h3");title.textContent="Silme Onayı";
+ const msg=document.createElement("p");msg.textContent=message;
+ const actions=document.createElement("div");actions.className="confirm-actions";
+ const cancel=document.createElement("button");cancel.type="button";cancel.className="cancel";cancel.textContent="Vazgeç";
+ const yes=document.createElement("button");yes.type="button";yes.textContent="Evet, Sil";
+ cancel.onclick=()=>overlay.remove();yes.onclick=()=>{overlay.remove();onYes();};
+ actions.append(cancel,yes);box.append(title,msg,actions);overlay.appendChild(box);overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});document.body.appendChild(overlay);
+}
+const $=id=>document.getElementById(id);
+const EMPTY_DATA={products:[],moves:[],customers:[],wholesalers:[],coopPriceWeeks:[]};
+let data;
+let editingCustomerId=null;
+try{
+  data=JSON.parse(localStorage.getItem("tasyumData")||JSON.stringify(EMPTY_DATA));
+  if(!data||!Array.isArray(data.products)||!Array.isArray(data.moves)) data=EMPTY_DATA;
+  if(!Array.isArray(data.customers)) data.customers=[];
+  if(!Array.isArray(data.wholesalers)) data.wholesalers=[];
+  if(!Array.isArray(data.coopPriceWeeks)) data.coopPriceWeeks=[];
+}catch(e){data=EMPTY_DATA;}
+if(!Array.isArray(data.coopPriceWeeks))data.coopPriceWeeks=[];
+
+function save(){localStorage.setItem("tasyumData",JSON.stringify(data));render();}
+const THEME_PRESETS={
+ violet:{accent:"#9b6cff",accent2:"#6d3be8",bg:"#100d1b",panel:"#211a32",panel2:"#2d1b49",line:"#65459a"},
+ ocean:{accent:"#38bdf8",accent2:"#087ea4",bg:"#071521",panel:"#10283a",panel2:"#153b52",line:"#23617d"},
+ forest:{accent:"#34d399",accent2:"#059669",bg:"#081811",panel:"#12291e",panel2:"#17432d",line:"#286b49"},
+ sunset:{accent:"#fb923c",accent2:"#c2410c",bg:"#1b100c",panel:"#302017",panel2:"#4a2919",line:"#8a4a27"},
+ rose:{accent:"#f472b6",accent2:"#be185d",bg:"#1b0c17",panel:"#2d1728",panel2:"#45203b",line:"#7b345f"},
+ slate:{accent:"#94a3b8",accent2:"#475569",bg:"#111827",panel:"#1f2937",panel2:"#334155",line:"#64748b"},
+ gold:{accent:"#fbbf24",accent2:"#b45309",bg:"#171208",panel:"#2a2110",panel2:"#403015",line:"#80602a"},
+ ruby:{accent:"#fb7185",accent2:"#be123c",bg:"#1c0b12",panel:"#321522",panel2:"#4b1c30",line:"#87334e"},
+ teal:{accent:"#2dd4bf",accent2:"#0f766e",bg:"#071a1a",panel:"#102b2a",panel2:"#16413d",line:"#28756d"},
+ indigo:{accent:"#818cf8",accent2:"#4338ca",bg:"#0c1025",panel:"#1b2140",panel2:"#252e59",line:"#4858a0"},
+ coffee:{accent:"#d6a56d",accent2:"#936037",bg:"#19120d",panel:"#2b2119",panel2:"#443124",line:"#76563b"},
+ emerald:{accent:"#a3e635",accent2:"#4d7c0f",bg:"#10180b",panel:"#202d17",panel2:"#30451e",line:"#587b36"},
+ berry:{accent:"#e879f9",accent2:"#a21caf",bg:"#1b0c20",panel:"#301738",panel2:"#482052",line:"#783a83"}
+};
+const DEFAULT_SETTINGS={mode:"dark",accent:"#9b6cff",preset:"violet",fontSize:"16",fontFamily:"Arial, sans-serif",fontWeight:"400",wallpaper:"none",wallColor:"",pinRequired:true};
+let appSettings={...DEFAULT_SETTINGS};
+try{appSettings={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem("tasyumSettings")||"{}")};if(!THEME_PRESETS[appSettings.preset])appSettings.preset="violet";}catch(e){appSettings={...DEFAULT_SETTINGS}}
+function applySettings(){
+ const preset=THEME_PRESETS[appSettings.preset]||THEME_PRESETS.violet;
+ const accent=appSettings.accent||preset.accent;
+ const light=appSettings.mode==="light"||(appSettings.mode==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);
+ const vars={"--tasyum-accent":accent,"--tasyum-accent2":preset.accent2,"--tasyum-bg":light?"#f3f5f8":(appSettings.wallColor||preset.bg),"--tasyum-panel":light?"#ffffff":preset.panel,"--tasyum-panel2":light?"#e8edf4":preset.panel2,"--tasyum-line":light?"#cbd5e1":preset.line,"--tasyum-fg":light?"#172033":"#f8f5ff","--tasyum-muted":light?"#596579":"#c8bddb","--tasyum-field":light?"#eef2f7":preset.bg,"--tasyum-highlight":appSettings.preset==="violet"?"#f6cc59":accent};
+ Object.entries(vars).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));
+ document.body.style.fontFamily=appSettings.fontFamily;
+ document.documentElement.style.setProperty("--tasyum-font-family",appSettings.fontFamily||"Arial, sans-serif");
+ document.body.style.fontWeight=appSettings.fontWeight||"400";
+ document.documentElement.style.setProperty("--tasyum-font-size",(appSettings.fontSize||"16")+"px");
+ const wallpapers={none:"none",aurora:"radial-gradient(ellipse at 15% 10%,rgba(116,70,190,.24),transparent 48%),radial-gradient(ellipse at 90% 85%,rgba(27,105,145,.18),transparent 48%)",nebula:"radial-gradient(ellipse at 80% 10%,rgba(143,55,190,.28),transparent 45%),radial-gradient(ellipse at 10% 90%,rgba(35,60,145,.25),transparent 48%)",midnight:"linear-gradient(145deg,rgba(20,32,65,.55),rgba(8,12,28,.2))",emerald:"radial-gradient(ellipse at 85% 15%,rgba(20,130,90,.22),transparent 45%),linear-gradient(145deg,rgba(6,30,25,.35),transparent)",sunrise:"radial-gradient(ellipse at 10% 5%,rgba(224,112,55,.22),transparent 48%),radial-gradient(ellipse at 90% 90%,rgba(160,55,105,.2),transparent 48%)",geometry:"repeating-linear-gradient(135deg,rgba(150,120,210,.055) 0px,rgba(150,120,210,.055) 2px,transparent 2px,transparent 18px)"};
+ document.body.style.setProperty("background-image",appSettings.wallpaper && appSettings.wallpaper!=="none" ? (wallpapers[appSettings.wallpaper]||"none") : "none","important");
+ document.body.style.backgroundColor=light?"#f3f5f8":(appSettings.wallColor||preset.bg);
+ const ids={themeMode:"mode",themePreset:"preset",accentColor:"accent",fontSize:"fontSize",fontFamily:"fontFamily",wallpaperStyle:"wallpaper",wallColor:"wallColor"};
+ Object.entries(ids).forEach(([id,key])=>{if($(id))$(id).value=appSettings[key]||DEFAULT_SETTINGS[key]});
+ if($("fontWeight"))$("fontWeight").value=appSettings.fontWeight||"400";
+ if($("pinRequired"))$("pinRequired").checked=appSettings.pinRequired!==false;
+ applyGlobalTextScale();
+}
+// Yazı boyutunu tüm mevcut ve sonradan oluşturulan ekran öğelerine uygular.
+const originalFontSizes=new WeakMap();
+let fontScaleObserver=null;
+function scaleTextNode(el){
+ if(!(el instanceof Element))return;
+ const nodes=[el,...el.querySelectorAll('*')];
+ nodes.forEach(node=>{
+  if(!originalFontSizes.has(node)){
+   const computed=parseFloat(getComputedStyle(node).fontSize);
+   if(Number.isFinite(computed))originalFontSizes.set(node,computed);
+  }
+  const base=originalFontSizes.get(node);
+  if(Number.isFinite(base))node.style.setProperty('font-size',(base*(Number(appSettings.fontSize||16)/16))+'px','important');
+ });
+}
+function applyGlobalTextScale(){
+ if(!document.body)return;
+ scaleTextNode(document.body);
+ if(!fontScaleObserver){
+  fontScaleObserver=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scaleTextNode(node);} )));
+  fontScaleObserver.observe(document.body,{childList:true,subtree:true});
+ }
+}
+let weeklyBackupPromptShown=false;
+const BACKUP_REMINDER_SNOOZE_MS=24*60*60*1000;
+function markBackupCompleted(){
+ localStorage.setItem('tasyumLastBackupAt',String(Date.now()));
+ localStorage.removeItem('tasyumBackupReminderSnoozeUntil');
+}
+function snoozeBackupReminder(){
+ localStorage.setItem('tasyumBackupReminderSnoozeUntil',String(Date.now()+BACKUP_REMINDER_SNOOZE_MS));
+}
+function maybeShowWeeklyBackupReminder(){
+ if(weeklyBackupPromptShown||!$("app")||$("app").classList.contains('hidden'))return;
+ weeklyBackupPromptShown=true;
+ const now=Date.now();
+ const last=Number(localStorage.getItem('tasyumLastBackupAt')||0);
+ const snoozeUntil=Number(localStorage.getItem('tasyumBackupReminderSnoozeUntil')||0);
+ const week=7*24*60*60*1000;
+ if((last && now-last<week)||(snoozeUntil && now<snoozeUntil))return;
+ const old=$("weeklyBackupOverlay");if(old)old.remove();
+ const overlay=document.createElement('div');overlay.id='weeklyBackupOverlay';
+ const dialog=document.createElement('div');dialog.id='weeklyBackupDialog';
+ const title=document.createElement('h2');title.textContent='YEDEKLEME ZAMANI GELDİ';
+ const msg=document.createElement('p');msg.textContent='Kayıtlarınızı güvenle saklamak için haftalık yedeğinizi oluşturun. Yedekleme tamamlandığında bir sonraki hatırlatma 7 gün sonra gösterilir.';
+ const backupBtn=document.createElement('button');backupBtn.textContent='ŞİMDİ YEDEKLE';backupBtn.onclick=()=>{overlay.remove();show('settings');setTimeout(()=>{const pass=$("backupPass");if(pass)pass.focus();const note=$("restoreMessage");if(note)note.textContent='Yedekleme parolanızı girip “Şifreli yedek oluştur” düğmesine dokunun.';},80);};
+ const laterBtn=document.createElement('button');laterBtn.className='secondary';laterBtn.textContent='Daha sonra';laterBtn.onclick=()=>{snoozeBackupReminder();overlay.remove();};
+ dialog.append(title,msg,backupBtn,laterBtn);overlay.appendChild(dialog);overlay.addEventListener('click',e=>{if(e.target===overlay){snoozeBackupReminder();overlay.remove();}});document.body.appendChild(overlay);
+}
+
+function updateSetting(key,value){
+ appSettings[key]=value;
+ if(key==="preset"){appSettings.accent=(THEME_PRESETS[value]||THEME_PRESETS.violet).accent;}
+ localStorage.setItem("tasyumSettings",JSON.stringify(appSettings));applySettings();
+}
+function setPinRequirement(enabled){
+ if(enabled && !localStorage.getItem("tasyumPin")){
+  appSettings.pinRequired=false;
+  $("pinRequired").checked=false;
+  $("pinMessage").textContent="Önce bir PIN oluşturun. Ardından PIN korumasını açabilirsiniz.";
+ }else{
+  appSettings.pinRequired=!!enabled;
+  $("pinMessage").textContent=enabled?"PIN koruması yeniden etkinleştirildi. Uygulama bir sonraki açılışta PIN isteyecek.":"PIN isteme kapatıldı. Mevcut PIN ve kurtarma kodu korundu.";
+ }
+ localStorage.setItem("tasyumSettings",JSON.stringify(appSettings));
+ applySettings();
+ if(enabled)logout();
+}
+function initPinProtection(){
+ if(appSettings.pinRequired===false){
+  $("lock").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  render();
+  setTimeout(maybeShowWeeklyBackupReminder,500);
+ }else{
+  $("lock").classList.remove("hidden");
+  $("app").classList.add("hidden");
+ }
+}
+function changePin(){const old=$("oldPin").value,n=$("newPin").value,saved=localStorage.getItem("tasyumPin");if(!/^[A-Za-z0-9]{4,12}$/.test(old)||!saved||old!==saved){$("pinMessage").textContent="Mevcut PIN doğru değil.";return}if(!/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{4,12}$/.test(n)){$("pinMessage").textContent="Yeni PIN 4-12 karakter olmalı ve en az bir harf ile bir rakam içermeli.";return}localStorage.setItem("tasyumPin",n);$("oldPin").value="";$("newPin").value="";$("pinMessage").textContent="PIN başarıyla değiştirildi."}
+
+function login(){
+  if(appSettings.pinRequired===false){
+    $("lock").classList.add("hidden");$("app").classList.remove("hidden");render();setTimeout(maybeShowWeeklyBackupReminder,500);return;
+  }
+  let p=$("pin").value;
+  if(!/^[A-Za-z0-9]{4,12}$/.test(p)){$("lockMsg").textContent="PIN 4-12 karakter olmalı; harf ve rakam içermeli.";return;}
+  let saved=localStorage.getItem("tasyumPin");
+  if(!saved){if(!/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{4,12}$/.test(p)){$("lockMsg").textContent="PIN en az bir harf ve bir rakam içermeli.";return;}localStorage.setItem("tasyumPin",p);}
+  else if(saved!==p){$("lockMsg").textContent="PIN yanlış.";return;}
+  $("lock").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  render();
+  setTimeout(maybeShowWeeklyBackupReminder,500);
+}
+
+function show(id){
+  const appRoot=$("app");
+  if(appRoot)appRoot.classList.remove("stock-focus","stock-focus-summary","stock-focus-history");
+  const allowed=["home","products","movement","customers","wholesalers","personnel","expenses","settings"];
+  if(!allowed.includes(id)) id="home";
+  if(id==="settings")applySettings();
+  if(id==="personnel")renderPersonnel();
+  if(id==="expenses")renderExpenses();
+  const isHome=id==="home";
+
+  // Önce ana ekranın bütün parçalarını gizle; yalnızca seçilen bölümü göster.
+  // Böylece bölüm kartı menünün veya ana sayfanın altında kalmaz.
+  ["dashboard","home","products","movement","customers","wholesalers","personnel","expenses","settings","historyCard"].forEach(key=>{
+    const el=$(key);
+    if(el) el.classList.add("hidden");
+  });
+  const menu=document.querySelector('#app > nav[aria-label="Ana menü"]');
+  if(menu){
+    menu.classList.toggle("hidden",!isHome);
+    // Menü için display:grid!important tanımları vardı; inline important ile
+    // görünürlük durumunu açıkça yönetiyoruz.
+    menu.style.setProperty("display",isHome?"grid":"none","important");
+    menu.style.setProperty("visibility",isHome?"visible":"hidden","important");
+  }
+  const selected=$(id);
+  if(selected) selected.classList.remove("hidden");
+  if(isHome){
+    $("dashboard").classList.remove("hidden");
+    $("stockSummaryPanel").classList.remove("hidden");
+    $("coopPricesPanel").classList.remove("hidden");
+    $("historyCard").classList.remove("hidden");
+    appRoot.classList.remove("stock-focus","stock-focus-summary","stock-focus-coop","stock-focus-history");
+  }
+  $("sectionBack").classList.toggle("hidden",isHome);
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+}
+
+let expenseRecords=[];
+try{const savedExpenses=JSON.parse(localStorage.getItem("tasyumExpenses")||"[]");expenseRecords=Array.isArray(savedExpenses)?savedExpenses:[];}catch(e){expenseRecords=[];}
+function moneyTR(value){return Number(value||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺";}
+function toggleFuelFields(){
+ const isFuel=$("expenseCategory").value==="Yakıt";
+ $("fuelFields").classList.toggle("hidden",!isFuel);
+ if(isFuel){updateFuelAmount();}else{$("fuelLiters").value="";$("fuelUnitPrice").value="";$("expenseAmount").readOnly=false;$("expenseAmount").placeholder="Tutar (₺)";}
+}
+function updateFuelAmount(){
+ const liters=Number($("fuelLiters").value),unit=Number($("fuelUnitPrice").value),valid=liters>0&&unit>0;
+ $("expenseAmount").readOnly=true;
+ $("expenseAmount").value=valid?(liters*unit).toFixed(2):"";
+ $("expenseAmount").placeholder="Yakıt toplamı otomatik hesaplanır";
+ $("fuelCalculation").textContent=valid?`${liters.toLocaleString("tr-TR")} litre × ${moneyTR(unit)} = ${moneyTR(liters*unit)}`:"Litre ve litre fiyatını girin; toplam otomatik hesaplanır.";
+}
+function addExpense(){
+ const type=$("expenseType").value,category=$("expenseCategory").value,amount=Number($("expenseAmount").value);
+ const fuelLiters=category==="Yakıt"?Number($("fuelLiters").value):null;
+ const fuelUnitPrice=category==="Yakıt"?Number($("fuelUnitPrice").value):null;
+ if(!["Alınan","Verilen","Ödenen"].includes(type)||!Number.isFinite(amount)||amount<=0||(category==="Yakıt"&&(!(fuelLiters>0)||!(fuelUnitPrice>0)))){$("expenseMessage").textContent=category==="Yakıt"?"Yakıt için litre ve litre fiyatını doğru girin.":"Lütfen geçerli ve sıfırdan büyük bir tutar girin.";return;}
+ const now=new Date(),stamp=now.toLocaleString("tr-TR");
+ const record={id:Date.now().toString()+Math.random().toString(16).slice(2),type,category,amount,fuelLiters,fuelUnitPrice,party:$("expenseParty").value.trim(),note:$("expenseNote").value.trim(),method:$("expenseMethod").value,date:stamp,createdAt:now.toISOString()};
+ expenseRecords.unshift(record);localStorage.setItem("tasyumExpenses",JSON.stringify(expenseRecords));
+ $("expenseAmount").value="";$("fuelLiters").value="";$("fuelUnitPrice").value="";$("fuelCalculation").textContent="Toplam yakıt tutarı otomatik hesaplanır.";$("expenseParty").value="";$("expenseNote").value="";$("expenseMessage").textContent="Kayıt kaydedildi.";renderExpenses();
+}
+function deleteExpense(id){
+ const item=expenseRecords.find(x=>x.id===id);if(!item)return;
+ askBeforeDelete("Bu gelir/masraf kaydını silmek istiyor musunuz?",()=>{expenseRecords=expenseRecords.filter(x=>x.id!==id);localStorage.setItem("tasyumExpenses",JSON.stringify(expenseRecords));renderExpenses();});
+}
+function editExpense(id){
+ const x=expenseRecords.find(r=>r.id===id);if(!x)return;
+ const amount=prompt("Tutar (₺):",String(x.amount));if(amount===null)return;
+ const n=Number(amount.replace(",","."));if(!Number.isFinite(n)||n<=0){alert("Geçerli bir tutar girin.");return;}
+ const party=prompt("İlgili kişi / firma:",x.party||"");if(party===null)return;
+ const note=prompt("Açıklama:",x.note||"");if(note===null)return;
+ x.amount=n;x.party=party.trim();x.note=note.trim();if(x.category==="Yakıt"){x.fuelLiters=Number(x.fuelLiters)||0;x.fuelUnitPrice=x.fuelLiters?n/x.fuelLiters:0;}
+ localStorage.setItem("tasyumExpenses",JSON.stringify(expenseRecords));renderExpenses();
+}
+function renderExpenses(){
+ const list=$("expenseList");if(!list)return;
+ const total=type=>expenseRecords.filter(x=>x.type===type).reduce((sum,x)=>sum+Number(x.amount||0),0);
+ $("expenseIncomeTotal").textContent=moneyTR(total("Alınan"));$("expenseGivenTotal").textContent=moneyTR(total("Verilen"));$("expensePaidTotal").textContent=moneyTR(total("Ödenen"));
+ const filter=$("expenseFilter")?$("expenseFilter").value:"Tümü";
+ const records=expenseRecords.filter(x=>filter==="Tümü"||x.type===filter);
+ if(!records.length){list.innerHTML='<p class="muted">Bu filtrede henüz kayıt yok.</p>';return;}
+ list.innerHTML=records.map(x=>`<div class="expense-item"><div class="expense-top"><div><strong>${escapeHTML(x.type)} · ${escapeHTML(x.category)}</strong><div class="muted">${escapeHTML(x.date||"-")}</div></div><div class="expense-amount">${moneyTR(x.amount)}</div></div>${x.category==="Yakıt"&&x.fuelLiters&&x.fuelUnitPrice?`<div class="muted">Yakıt: ${Number(x.fuelLiters).toLocaleString("tr-TR")} litre · Litre fiyatı: ${moneyTR(x.fuelUnitPrice)}</div>`:""}<div class="muted">${x.party?"İlgili: "+escapeHTML(x.party)+" · ":""}Yöntem: ${escapeHTML(x.method||"-")}</div>${x.note?`<div>${escapeHTML(x.note)}</div>`:""}<div class="record-actions"><button class="secondary" type="button" onclick="editExpense('${x.id}')">Düzenle</button><button class="secondary" type="button" onclick="deleteExpense('${x.id}')">Sil</button></div></div>`).join("");
+}
+
+let personnelRecords=[];
+try{
+  const savedPersonnel=JSON.parse(localStorage.getItem("tasyumPersonnel")||"[]");
+  personnelRecords=Array.isArray(savedPersonnel)?savedPersonnel:[];
+}catch(e){personnelRecords=[];}
+function savePersonnel(){
+ const name=$("empName").value.trim(),phone=$("empPhone").value.trim(),address=$("empAddress").value.trim();
+ const salary=Number($("empSalary").value),paid=Number($("empPaid").value),method=$("empMethod").value;
+ if(!name||!Number.isFinite(salary)||salary<0||!Number.isFinite(paid)||paid<0||paid>salary){$("personnelMessage").textContent="Ad soyad girin; verilen tutar maaştan fazla olamaz.";return;}
+ const now=new Date(),stamp=now.toLocaleString("tr-TR");
+ const person={id:Date.now().toString()+Math.random().toString(16).slice(2),name,phone,address,salary,paid,remaining:salary-paid,method,createdAt:stamp,updatedAt:stamp,history:[{date:stamp,type:"Personel kaydı",amount:paid,method,remaining:salary-paid}]};
+ personnelRecords.push(person);localStorage.setItem("tasyumPersonnel",JSON.stringify(personnelRecords));
+ ["empName","empPhone","empAddress","empSalary","empPaid"].forEach(id=>$(id).value="");$("personnelMessage").textContent="Personel kaydedildi. Tarih ve saat otomatik eklendi.";renderPersonnel();
+}
+function addPersonnelPayment(id){
+ const p=personnelRecords.find(x=>x.id===id);if(!p)return;
+ const amount=Number($("pay_"+id).value),method=$("method_"+id).value;
+ if(!Number.isFinite(amount)||amount<=0||amount>p.remaining){$("paymsg_"+id).textContent="Geçerli tutar girin; ödeme kalan tutarı aşamaz.";return;}
+ p.paid+=amount;p.remaining=p.salary-p.paid;p.method=method;p.updatedAt=new Date().toLocaleString("tr-TR");p.history.push({date:p.updatedAt,type:"Maaş ödemesi",amount,method,remaining:p.remaining});
+ localStorage.setItem("tasyumPersonnel",JSON.stringify(personnelRecords));renderPersonnel();
+}
+function editPersonnel(id){
+ const p=personnelRecords.find(x=>String(x.id)===String(id));if(!p)return;
+ const name=prompt("Personel adı soyadı:",p.name||"");if(name===null)return;if(!name.trim()){alert("Ad soyad boş olamaz.");return;}
+ const phone=prompt("Telefon:",p.phone||"");if(phone===null)return;
+ const address=prompt("Adres:",p.address||"");if(address===null)return;
+ const salary=prompt("Toplam maaş (₺):",String(p.salary));if(salary===null)return;const n=Number(salary.replace(",","."));if(!Number.isFinite(n)||n<p.paid){alert("Maaş, daha önce ödenen tutardan düşük olamaz.");return;}
+ p.name=name.trim();p.phone=phone.trim();p.address=address.trim();p.salary=n;p.remaining=n-p.paid;p.updatedAt=new Date().toLocaleString("tr-TR");localStorage.setItem("tasyumPersonnel",JSON.stringify(personnelRecords));renderPersonnel();
+}
+function deletePersonnel(id){const p=personnelRecords.find(x=>String(x.id)===String(id));if(!p)return;askBeforeDelete((p.name||"Personel")+" kaydını ve personel ödeme geçmişini silmek istiyor musunuz?",()=>{personnelRecords=personnelRecords.filter(x=>String(x.id)!==String(id));localStorage.setItem("tasyumPersonnel",JSON.stringify(personnelRecords));renderPersonnel();});}
+function renderPersonnel(){
+ const list=$("personnelList"),hist=$("personnelHistory");if(!list||!hist)return;
+ if(!personnelRecords.length){list.innerHTML='<p class="muted">Henüz personel eklenmedi.</p>';hist.innerHTML='<p class="muted">Henüz işlem yok.</p>';return;}
+ list.innerHTML=personnelRecords.map(p=>`<div class="product"><strong>${escapeHTML(p.name)}</strong><div class="muted">Telefon: ${escapeHTML(p.phone||"-")}<br>Adres: ${escapeHTML(p.address||"-")}<br>Maaş: ${p.salary.toLocaleString("tr-TR")} ₺<br>Verilen: ${p.paid.toLocaleString("tr-TR")} ₺<br><b>Kalan: ${p.remaining.toLocaleString("tr-TR")} ₺</b><br>Ödeme şekli: ${escapeHTML(p.method||"-")}</div><div class="record-actions"><button class="secondary" type="button" onclick="editPersonnel('${p.id}')">Düzenle</button><button class="secondary" type="button" onclick="deletePersonnel('${p.id}')">Sil</button></div><div class="wholesaler-form"><input id="pay_${p.id}" type="number" min="0.01" step="0.01" placeholder="Yeni ödeme tutarı (₺)"><select id="method_${p.id}"><option>Nakit</option><option>Banka / EFT</option><option>Kart</option><option>Diğer</option></select><button onclick="addPersonnelPayment('${p.id}')">Ödeme Kaydet</button><div id="paymsg_${p.id}" class="muted"></div></div></div>`).join("");
+ hist.innerHTML=personnelRecords.flatMap(p=>(p.history||[]).map(h=>`<div class="wholesaler-entry"><strong>${escapeHTML(p.name)}</strong> — ${escapeHTML(h.type)}<br>${escapeHTML(h.date)}<br>Tutar: ${Number(h.amount||0).toLocaleString("tr-TR")} ₺ · ${escapeHTML(h.method||"-")} · Kalan: ${Number(h.remaining||0).toLocaleString("tr-TR")} ₺</div>`)).reverse().join("");
+}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function addProduct(){
+  let n=$("pname").value.trim().toLocaleUpperCase("tr-TR");
+  let loose=Number($("pLoose").value),c20=Number($("p20").value),c30=Number($("p30").value);
+  if(!n){alert("Ürün adı girin.");return;}
+  if(![loose,c20,c30].every(x=>Number.isInteger(x)&&x>=0)){alert("Stok miktarlarını sıfır veya pozitif tam sayı girin.");return;}
+  if(data.products.some(p=>p.name===n)){alert("Bu ürün zaten kayıtlı.");return;}
+  let stock=loose+(c20*20)+(c30*30);
+  data.products.push({name:n,stock:stock,loose:loose,cartons20:c20,cartons30:c30});
+  $("pname").value="";$("pLoose").value=0;$("p20").value=0;$("p30").value=0;
+  save();alert("Ürün ve başlangıç stokları kaydedildi.");
+}
+
+function setMovementKind(kind){
+  $("kind").value=kind==="out"?"out":"in";
+  const title=$("movement")?.querySelector("h2");
+  if(title)title.textContent=$("kind").value==="out"?"Satış İşlemi":"Alış İşlemi";
+  toggleMovementParty();
+}
+function openMovement(kind){
+  setMovementKind(kind);
+  show("movement");
+}
+function toggleMovementParty(){
+  const isSale=$("kind").value==="out";
+  $("purchasePartyFields").classList.toggle("hidden",isSale);
+  $("salePartyFields").classList.toggle("hidden",!isSale);
+}
+function moveStock(){
+  let i=Number($("which").value),q=Number($("qty").value),kind=$("kind").value;
+  let pack=$("package").value,packageType=$("packageType").value;
+  if(!data.products[i]||!Number.isInteger(q)||q<1){$("message").textContent="Ürün ve geçerli koli adedi girin.";return;}
+  const partyId=kind==="in"?$("movementWholesaler").value:$("movementCustomer").value;
+  const partyList=kind==="in"?data.wholesalers:data.customers;
+  const party=partyList.find(x=>String(x.id)===String(partyId));
+  if(!party){$("message").textContent=kind==="in"?"Alış için ürünü aldığınız toptancıyı seçin.":"Satış için müşteriyi seçin.";return;}
+  const unitPrice=moneyNumber($("movementUnitPrice").value);
+  if($("movementUnitPrice").value!==""&&unitPrice<0){$("message").textContent="Fiyat sıfırdan küçük olamaz.";return;}
+  let p=data.products[i],eggs=pack==="20"?20:30,total=q*eggs;
+  let stockField=packageType==="carton"?(pack==="20"?"cartons20":"cartons30"):(pack==="20"?"packaged20":"packaged30");
+  if(p[stockField]===undefined)p[stockField]=0;
+  if(kind==="out"&&p[stockField]<q){$("message").textContent="Yeterli stok yok.";return;}
+  p[stockField]+=kind==="in"?q:-q;p.stock=(Number(p.stock)||0)+(kind==="in"?total:-total);
+  const movement={id:"m"+Date.now()+Math.random().toString(16).slice(2,6),date:new Date().toISOString(),kind:kind,qty:total,product:p.name,packageType:packageType,package:pack,packageCount:q,partyId:party.id,partyName:party.name||"",partyPhone:party.phone||"",unitPrice:unitPrice,totalAmount:q*unitPrice};
+  data.moves.push(movement);
+  if(kind==="out"){
+    if(!Array.isArray(party.purchaseHistory))party.purchaseHistory=[];
+    party.purchaseHistory.push({movementId:movement.id,product:p.name,quantity:q,unit:"koli",unitPrice:unitPrice,total:q*unitPrice,description:"Satış · "+q+" koli",date:movement.date});
+  }else{
+    if(!Array.isArray(party.productEntries))party.productEntries=[];
+    party.productEntries.push({movementId:movement.id,product:p.name,quantity:q,returnProduct:"",returned:0,receivable:q*unitPrice,note:"Stok alış · "+q+" koli",date:movement.date});
+  }
+  $("qty").value="";$("movementUnitPrice").value="";$("message").textContent="İşlem kaydedildi. Stok ve ilgili kişi geçmişi güncellendi.";save();
+}
+
+function editProduct(index){
+ const p=data.products[index];if(!p)return;
+ const name=prompt("Ürün adı:",p.name||"");if(name===null)return;if(!name.trim()){alert("Ürün adı boş olamaz.");return;}
+ const c20=prompt("20'li koli adedi:",String(p.cartons20||0));if(c20===null)return;
+ const c30=prompt("30'lu koli adedi:",String(p.cartons30||0));if(c30===null)return;
+ const packaged20=prompt("Paketli 20'li koli adedi:",String(p.packaged20||0));if(packaged20===null)return;
+ const packaged30=prompt("Paketli 30'lu koli adedi:",String(p.packaged30||0));if(packaged30===null)return;
+ const values=[c20,c30,packaged20,packaged30].map(v=>Number(v));if(values.some(v=>!Number.isInteger(v)||v<0)){alert("Koli adetleri sıfır veya pozitif tam sayı olmalı.");return;}
+ const oldName=p.name;p.name=name.trim().toLocaleUpperCase("tr-TR");p.cartons20=values[0];p.cartons30=values[1];p.packaged20=values[2];p.packaged30=values[3];p.stock=values[0]*20+values[1]*30+values[2]*20+values[3]*30;
+ data.moves.forEach(m=>{if(m.product===oldName)m.product=p.name;});save();render();updateDashboardTotals();
+}
+function deleteProduct(index){
+ const p=data.products[index];if(!p)return;
+ askBeforeDelete('"'+p.name+'" ürününü silmek istiyor musunuz? Alış/satış hareket geçmişi korunacak.',()=>{
+  const currentIndex=data.products.findIndex(x=>x===p);if(currentIndex<0)return;data.products.splice(currentIndex,1);localStorage.setItem("tasyumData",JSON.stringify(data));render();updateDashboardTotals();
+ });
+}
+
+function findMovementParty(m){
+  const list=m.kind==="in"?data.wholesalers:data.customers;
+  return list.find(x=>String(x.id)===String(m.partyId))||null;
+}
+function syncMovementPartyEntry(m){
+  const party=findMovementParty(m);if(!party)return;
+  const entries=m.kind==="in"?(party.productEntries||[]):(party.purchaseHistory||[]);
+  const entry=entries.find(x=>String(x.movementId)===String(m.id));
+  if(!entry)return;
+  const count=Number(m.packageCount)||Math.round(Number(m.qty||0)/(m.package==="20"?20:30));
+  const price=Number(m.unitPrice)||0;
+  if(m.kind==="in"){
+    entry.product=m.product;entry.quantity=count;entry.receivable=count*price;
+    entry.note="Stok alış · "+count+" koli";entry.date=m.date;
+  }else{
+    entry.product=m.product;entry.quantity=count;entry.unit="koli";entry.unitPrice=price;
+    entry.total=count*price;entry.description="Satış · "+count+" koli";entry.date=m.date;
+  }
+}
+function editMovement(id){
+  const m=data.moves.find(x=>String(x.id)===String(id));if(!m)return;
+  const p=data.products.find(x=>x.name===m.product);if(!p){alert("Bu hareketin ürünü bulunamadı.");return;}
+  const oldCount=Number(m.packageCount)||Math.round(Number(m.qty||0)/(m.package==="20"?20:30));
+  const countText=prompt("Koli miktarı:",String(oldCount));if(countText===null)return;
+  const nextCount=Number(countText);
+  if(!Number.isInteger(nextCount)||nextCount<1){alert("Koli miktarı 1 veya daha büyük tam sayı olmalı.");return;}
+  const priceText=prompt("Birim koli fiyatı (₺):",String(m.unitPrice||0));if(priceText===null)return;
+  const nextPrice=Number(priceText.replace(",","."));
+  if(!Number.isFinite(nextPrice)||nextPrice<0){alert("Geçerli bir birim fiyat girin.");return;}
+  const field=m.packageType==="carton"?(m.package==="20"?"cartons20":"cartons30"):(m.package==="20"?"packaged20":"packaged30");
+  const oldEggs=Number(m.qty)||oldCount*(m.package==="20"?20:30);
+  const newEggs=nextCount*(m.package==="20"?20:30);
+  const availableAfterUndo=Number(p[field]||0)+(m.kind==="in"?-oldCount:oldCount);
+  if(m.kind==="out"&&availableAfterUndo<nextCount){alert("Bu miktarı düzenlemek için yeterli stok yok.");return;}
+  p[field]=availableAfterUndo+(m.kind==="in"?nextCount:-nextCount);
+  p.stock=(Number(p.stock)||0)+(m.kind==="in"?-oldEggs:oldEggs)+(m.kind==="in"?newEggs:-newEggs);
+  m.packageCount=nextCount;m.qty=newEggs;m.unitPrice=nextPrice;m.totalAmount=nextCount*nextPrice;
+  syncMovementPartyEntry(m);save();
+  alert("Hareket güncellendi. Stok ve ilgili kişi geçmişi yenilendi.");
+}
+function deleteMovement(id){
+  const m=data.moves.find(x=>String(x.id)===String(id));if(!m)return;
+  const p=data.products.find(x=>x.name===m.product);if(!p){alert("Bu hareketin ürünü bulunamadı; kayıt silinmedi.");return;}
+  const count=Number(m.packageCount)||Math.round(Number(m.qty||0)/(m.package==="20"?20:30));
+  const field=m.packageType==="carton"?(m.package==="20"?"cartons20":"cartons30"):(m.package==="20"?"packaged20":"packaged30");
+  askBeforeDelete(m.product+" · "+(m.kind==="in"?"ALIŞ":"SATIŞ")+" hareketini silmek istiyor musunuz? Stok ve ilgili kişi geçmişi de düzeltilecek.",()=>{
+    const current=data.moves.find(x=>String(x.id)===String(id));if(!current)return;
+    if(current.kind==="in"&&Number(p[field]||0)<count){alert("Bu alış hareketi stokta mevcut değil; stok eksiye düşeceği için silinmedi.");return;}
+    p[field]=Number(p[field]||0)+(current.kind==="in"?-count:count);
+    p.stock=(Number(p.stock)||0)+(current.kind==="in"?-Number(current.qty||0):Number(current.qty||0));
+    const party=findMovementParty(current);
+    if(party){
+      const key=current.kind==="in"?"productEntries":"purchaseHistory";
+      if(Array.isArray(party[key]))party[key]=party[key].filter(x=>String(x.movementId)!==String(current.id));
+    }
+    data.moves=data.moves.filter(x=>String(x.id)!==String(id));save();
+  });
+}
+
+function undoLastMove(){
+  if(data.moves.length===0){alert("Geri alınacak işlem bulunamadı.");return;}
+  let m=data.moves[data.moves.length-1],p=data.products.find(x=>x.name===m.product);
+  if(!p){alert("Bu işlemin ürünü bulunamadı. Hareket geçmişi korunuyor.");return;}
+  if(!confirm("Son işlem geri alınsın mı?\n"+m.product+" - "+(m.kind==="in"?"ALIŞ":"SATIŞ")))return;
+  let field=m.packageType==="carton"?(m.package==="20"?"cartons20":"cartons30"):(m.package==="20"?"packaged20":"packaged30");
+  let count=m.packageCount||Math.round(m.qty/(m.package==="20"?20:30));
+  if(m.kind==="in"){p[field]-=count;p.stock-=m.qty;}else{p[field]+=count;p.stock+=m.qty;}
+  data.moves.pop();save();alert("Son işlem geri alındı.");
+}
+
+function localDateKey(date){
+  return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+
+function updateDashboardTotals(){
+  const currentPackages=data.products.reduce((sum,p)=>sum+
+    Number(p.cartons20||0)+Number(p.cartons30||0)+
+    Number(p.packaged20||0)+Number(p.packaged30||0),0);
+  $("total").textContent=String(currentPackages);
+}
+
+function updateDailySales(){
+  const today=localDateKey(new Date());
+  const total=data.moves.filter(m=>m.kind==="out"&&localDateKey(new Date(m.date))===today)
+    .reduce((sum,m)=>sum+Number(m.packageCount||0),0);
+  $("daily").textContent=total;
+}
+
+function toggleStockSummary(){
+  const content=$("stockSummaryContent");
+  const toggle=$("stockSummaryToggle");
+  const chevron=$("stockSummaryChevron");
+  const historyCard=$("historyCard");
+  const coopPanel=$("coopPricesPanel"),coopContent=$("coopPricesContent"),coopToggle=$("coopPricesToggle"),coopChevron=$("coopPricesChevron");
+  const historyContent=$("historySummaryContent");
+  const historyToggle=$("historySummaryToggle");
+  const historyChevron=$("historySummaryChevron");
+  if(!content||!toggle)return;
+  const willOpen=content.classList.contains("hidden");
+  content.classList.toggle("hidden",!willOpen);
+  toggle.setAttribute("aria-expanded",String(willOpen));
+  if(chevron)chevron.textContent=willOpen?"⌃":"⌄";
+  const appRoot=$("app");
+  if(appRoot){
+    appRoot.classList.toggle("stock-focus",willOpen);
+    appRoot.classList.toggle("stock-focus-summary",willOpen);
+    appRoot.classList.remove("stock-focus-history");
+  }
+  // Depo stokları açıldığında hareket geçmişi kutusunu tamamen gizle.
+  if(historyCard)historyCard.classList.toggle("hidden",willOpen);
+  if(coopPanel)coopPanel.classList.toggle("hidden",willOpen);
+  if(willOpen&&coopContent){coopContent.classList.add("hidden");if(coopToggle)coopToggle.setAttribute("aria-expanded","false");if(coopChevron)coopChevron.textContent="⌄";}
+  if(willOpen&&historyContent){
+    historyContent.classList.add("hidden");
+    if(historyToggle)historyToggle.setAttribute("aria-expanded","false");
+    if(historyChevron)historyChevron.textContent="⌄";
+  }
+}
+
+function toggleHistorySummary(){
+  const content=$("historySummaryContent");
+  const toggle=$("historySummaryToggle");
+  const chevron=$("historySummaryChevron");
+  const stockPanel=$("stockSummaryPanel");
+  const coopPanel=$("coopPricesPanel"),coopContent=$("coopPricesContent"),coopToggle=$("coopPricesToggle"),coopChevron=$("coopPricesChevron");
+  const stockContent=$("stockSummaryContent");
+  const stockToggle=$("stockSummaryToggle");
+  const stockChevron=$("stockSummaryChevron");
+  if(!content||!toggle)return;
+  const willOpen=content.classList.contains("hidden");
+  content.classList.toggle("hidden",!willOpen);
+  toggle.setAttribute("aria-expanded",String(willOpen));
+  if(chevron)chevron.textContent=willOpen?"⌃":"⌄";
+  const appRoot=$("app");
+  if(appRoot){
+    appRoot.classList.toggle("stock-focus",willOpen);
+    appRoot.classList.toggle("stock-focus-history",willOpen);
+    appRoot.classList.remove("stock-focus-summary");
+  }
+  // Hareket geçmişi açıldığında depo stokları kutusunu tamamen gizle.
+  if(stockPanel)stockPanel.classList.toggle("hidden",willOpen);
+  if(coopPanel)coopPanel.classList.toggle("hidden",willOpen);
+  if(willOpen&&coopContent){coopContent.classList.add("hidden");if(coopToggle)coopToggle.setAttribute("aria-expanded","false");if(coopChevron)coopChevron.textContent="⌄";}
+  if(willOpen&&stockContent){
+    stockContent.classList.add("hidden");
+    if(stockToggle)stockToggle.setAttribute("aria-expanded","false");
+    if(stockChevron)stockChevron.textContent="⌄";
+  }
+}
+
+function localDateInputValue(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
+function parseLocalDate(value){if(!value)return new Date();const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d,12,0,0,0);}
+function getCoopWeekRange(date){const start=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12,0,0,0);const day=(start.getDay()+6)%7;start.setDate(start.getDate()-day);const end=new Date(start);end.setDate(end.getDate()+6);return {start,end,key:localDateInputValue(start)};}
+function formatCoopDate(date){return date.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"});}
+function renderCoopPrices(){
+ const dateInput=$("coopPriceDate");
+ const rows=$("coopPriceRows");
+ if(!rows)return;
+ try{
+  if(!Array.isArray(data.coopPriceWeeks))data.coopPriceWeeks=[];
+  if(!Array.isArray(data.products))data.products=[];
+  if(!dateInput.value)dateInput.value=localDateInputValue(new Date());
+  const range=getCoopWeekRange(parseLocalDate(dateInput.value));
+  const record=data.coopPriceWeeks.find(x=>x&&x.weekStart===range.key);
+  const weekLabel=$("coopWeekLabel");
+  if(weekLabel)weekLabel.textContent=`${formatCoopDate(range.start)} – ${formatCoopDate(range.end)} haftası${range.key===getCoopWeekRange(new Date()).key?" · BU HAFTA":""}`;
+  rows.replaceChildren();
+  const standardNames=["KLAVUZ","YARKA","YENİ ANA","ESKİ ANA","DUBLE","SEÇME","CENDİ YARKA","CENDİ YENİ ANA","CENDİ DUBLE","CENDİ JUMBO","LOHMAN 30 LU","LOHMAN 20 Lİ","KİRLİ","ÇİFT SARILI"];
+  const names=[...standardNames,...data.products.map(p=>p&&p.name).filter(Boolean)];
+  const uniqueNames=[...new Set(names.map(name=>String(name).trim()).filter(Boolean))];
+  uniqueNames.forEach(productName=>{
+   const row=document.createElement("div");row.className="coop-price-row";
+   const name=document.createElement("div");name.className="coop-price-name";name.textContent=productName;
+   const field=document.createElement("div");field.className="coop-price-field";
+   const input=document.createElement("input");input.type="number";input.min="0";input.step="0.01";input.inputMode="decimal";input.className="coop-price-input";input.placeholder="Fiyat";input.setAttribute("aria-label",productName+" kooperatif fiyatı TL/koli");input.dataset.productName=productName;
+   const value=record&&record.prices?record.prices[productName]:undefined;if(value!==undefined&&value!==null)input.value=String(value);
+   const unit=document.createElement("span");unit.textContent="₺";field.append(input,unit);row.append(name,field);rows.append(row);
+  });
+  const message=$("coopPriceMessage");if(message)message.textContent=record?"Bu haftanın kayıtlı fiyatları gösteriliyor. Değiştirip yeniden kaydedebilirsiniz.":"Bu hafta için henüz fiyat kaydedilmedi. Fiyatları aşağıya girebilirsiniz.";
+  const saveButton=$("saveCoopPricesBtn");if(saveButton)saveButton.textContent=record?"Fiyatları Güncelle":"Bu Haftanın Fiyatlarını Kaydet";
+ }catch(error){
+  console.error("Kooperatif fiyatları gösterilemedi:",error);
+  rows.innerHTML='<p class="muted">Fiyat listesi yüklenirken hata oluştu. Sayfayı yenileyip tekrar deneyin.</p>';
+  const message=$("coopPriceMessage");if(message)message.textContent="Fiyat listesi yüklenemedi.";
+ }
+}
+function saveCoopPrices(){
+ const dateInput=$("coopPriceDate");if(!dateInput)return;const range=getCoopWeekRange(parseLocalDate(dateInput.value));const prices={};let entered=0;
+ const priceInputs=Array.from(document.querySelectorAll("#coopPriceRows .coop-price-input"));
+ for(const input of priceInputs){const raw=input.value.trim();if(raw==="")continue;const value=Number(raw);if(!Number.isFinite(value)||value<0){$("coopPriceMessage").textContent="Fiyatlar sıfır veya pozitif bir sayı olmalı.";input.focus();return;}prices[input.dataset.productName]=value;entered++;}
+ if(!entered){$("coopPriceMessage").textContent="Kaydetmeden önce en az bir ürünün fiyatını girin.";return;}
+ let record=data.coopPriceWeeks.find(x=>x.weekStart===range.key);if(record){record.prices=prices;record.updatedAt=new Date().toISOString();}else{data.coopPriceWeeks.push({weekStart:range.key,prices,updatedAt:new Date().toISOString()});}
+ data.coopPriceWeeks.sort((a,b)=>a.weekStart.localeCompare(b.weekStart));localStorage.setItem("tasyumData",JSON.stringify(data));renderCoopPrices();$("coopPriceMessage").textContent=`${formatCoopDate(range.start)} – ${formatCoopDate(range.end)} fiyatları kaydedildi.`;
+}
+function changeCoopWeek(offset){const input=$("coopPriceDate");const base=parseLocalDate(input.value);base.setDate(base.getDate()+offset*7);input.value=localDateInputValue(base);renderCoopPrices();}
+function setCoopWeekToday(){const input=$("coopPriceDate");input.value=localDateInputValue(new Date());renderCoopPrices();}
+function toggleCoopPrices(){
+ const content=$("coopPricesContent"),toggle=$("coopPricesToggle"),chevron=$("coopPricesChevron");if(!content||!toggle)return;
+ const willOpen=content.classList.contains("hidden");content.classList.toggle("hidden",!willOpen);toggle.setAttribute("aria-expanded",String(willOpen));if(chevron)chevron.textContent=willOpen?"⌃":"⌄";
+ if(willOpen){renderCoopPrices();content.style.setProperty("display","block","important");}else{content.style.removeProperty("display");}
+ const appRoot=$("app");if(appRoot){appRoot.classList.toggle("stock-focus",willOpen);appRoot.classList.toggle("stock-focus-coop",willOpen);appRoot.classList.remove("stock-focus-summary","stock-focus-history");}
+ const panels=[["stockSummaryPanel","stockSummaryContent","stockSummaryToggle","stockSummaryChevron"],["historyCard","historySummaryContent","historySummaryToggle","historySummaryChevron"]];
+ panels.forEach(([panelId,contentId,toggleId,chevronId])=>{const panel=$(panelId),otherContent=$(contentId),otherToggle=$(toggleId),otherChevron=$(chevronId);if(panel)panel.classList.toggle("hidden",willOpen);if(willOpen&&otherContent)otherContent.classList.add("hidden");if(willOpen&&otherToggle)otherToggle.setAttribute("aria-expanded","false");if(willOpen&&otherChevron)otherChevron.textContent="⌄";});
+ if(willOpen)renderCoopPrices();
+}
+
+function render(){
+  renderCoopPrices();
+  $("productList").innerHTML="";$("which").innerHTML="";
+  const dashboardStockList=$("dashboardStockList");
+  const dashboardGrandTotal=$("dashboardGrandTotal");
+  if(dashboardStockList){
+    dashboardStockList.innerHTML="";
+    let grandTotal=0;
+    if(!data.products.length){
+      dashboardStockList.innerHTML='<p class="muted">Henüz ürün kaydı yok.</p>';
+    }else{
+      data.products.forEach(p=>{
+        const total=Number(p.cartons20||0)+Number(p.packaged20||0)+Number(p.cartons30||0)+Number(p.packaged30||0);
+        grandTotal+=total;
+        const card=document.createElement("div");
+        card.className="stock-card";
+        card.innerHTML="<span class='stock-card-name'>"+escapeText(p.name)+"</span><strong class='stock-card-number'>"+total+"</strong><span class='stock-card-unit'>Koli</span>";
+        card.addEventListener("click",()=>showProductHistory(p.name));
+        dashboardStockList.appendChild(card);
+      });
+    }
+    if(dashboardGrandTotal){
+      dashboardGrandTotal.innerHTML='GENEL TOPLAM<strong>'+grandTotal+' Koli</strong>';
+    }
+  }
+  data.products.forEach((p,i)=>{
+    let d=document.createElement("div");d.className="product";
+    let totalPackages=(p.cartons20||0)+(p.cartons30||0)+(p.packaged20||0)+(p.packaged30||0);
+    d.innerHTML="<strong>"+escapeText(p.name)+"</strong><br><span class='muted'>20'li koli: "+Number(p.cartons20||0)+" · 30'lu koli: "+Number(p.cartons30||0)+"<br>Paketli 20'li: "+Number(p.packaged20||0)+" · Paketli 30'lu: "+Number(p.packaged30||0)+"<br><b>Toplam: "+totalPackages+" koli</b></span><br><small class='muted'>Giriş / çıkış geçmişini görmek için ürün adına dokunun</small>";
+    d.style.cursor="pointer";d.addEventListener("click",ev=>{if(ev.target.closest("button"))return;showProductHistory(p.name);});
+    let actions=document.createElement("div");actions.className="record-actions";
+    let edit=document.createElement("button");edit.textContent="Düzenle";edit.className="secondary";edit.onclick=()=>editProduct(i);
+    let del=document.createElement("button");del.textContent="Sil";del.className="secondary";del.onclick=()=>deleteProduct(i);
+    actions.append(edit,del);d.appendChild(actions);$("productList").appendChild(d);
+    let o=document.createElement("option");o.value=i;o.textContent=p.name;$("which").appendChild(o);
+  });
+  const fillPartySelect=(id,records,label)=>{const el=$(id),previous=el.value;el.innerHTML='<option value="">'+label+'</option>';records.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=(x.name||"İsimsiz")+(x.phone?" · "+x.phone:"");el.appendChild(o);});if(records.some(x=>String(x.id)===String(previous)))el.value=previous;};
+  fillPartySelect("movementWholesaler",data.wholesalers,"Toptancı seçin");
+  fillPartySelect("movementCustomer",data.customers,"Müşteri seçin");
+  setMovementKind($("kind").value||"in");
+
+  let historyProduct=$("historyProduct"),selectedHistoryProduct=historyProduct.value;
+  historyProduct.innerHTML='<option value="">Tüm Ürünler</option>';
+  data.products.forEach(p=>{let option=document.createElement("option");option.value=p.name;option.textContent=p.name;historyProduct.appendChild(option);});
+  historyProduct.value=selectedHistoryProduct;
+
+  updateDashboardTotals();
+  $("historyList").innerHTML="";
+  let selectedProduct=$("historyProduct").value,selectedDate=$("historyDate").value;
+  data.moves.filter(m=>{
+    let productMatch=!selectedProduct||m.product===selectedProduct;
+    let moveDate=localDateKey(new Date(m.date));
+    return productMatch&&(!selectedDate||moveDate===selectedDate);
+  }).slice().reverse().forEach(m=>{
+    let type=m.packageType==="packaged"?"Paketli":"Paketsiz",size=m.package==="20"?"20'li":"30'lu";
+    let count=m.packageCount||Math.round(m.qty/(m.package==="20"?20:30));
+    let date=new Date(m.date).toLocaleString("tr-TR"),item=document.createElement("div");item.className="product";
+    item.innerHTML="<strong class='history-record-type'>"+(m.kind==="in"?"ALIŞ":"SATIŞ")+"</strong><br>"+
+      "<span class='history-record-detail'>"+escapeText(m.product)+" · "+type+" · "+size+"<br>"+count+" koli · "+m.qty+" yumurta"+(m.partyName?"<br>"+(m.kind==="in"?"Kimden alındı: ":"Kime satıldı: ")+escapeText(m.partyName):"")+"</span><br><span class='muted history-record-date'>"+date+"</span>";
+    const actions=document.createElement("div");actions.className="record-actions";
+    const editButton=document.createElement("button");editButton.type="button";editButton.className="secondary";editButton.textContent="Düzenle";editButton.onclick=()=>editMovement(m.id);
+    const deleteButton=document.createElement("button");deleteButton.type="button";deleteButton.className="secondary";deleteButton.textContent="Sil";deleteButton.onclick=()=>deleteMovement(m.id);
+    actions.append(editButton,deleteButton);item.appendChild(actions);
+    $("historyList").appendChild(item);
+  });
+  if(data.moves.length===0)$("historyList").innerHTML='<p class="muted">Henüz işlem bulunmuyor.</p>';
+  renderCustomers();
+  renderWholesalers();
+  updateDailySales();
+}
+
+function showProductHistory(productName){
+  const box=$("productDetailHistory");if(!box)return;
+  const records=data.moves.filter(m=>m.product===productName).slice().reverse();
+  let html='<div class="divider"></div><h3>'+escapeText(productName)+' – Giriş / Çıkış Geçmişi</h3>';
+  const product=data.products.find(p=>p.name===productName);
+  if(product){const total=(Number(product.cartons20)||0)+(Number(product.cartons30)||0)+(Number(product.packaged20)||0)+(Number(product.packaged30)||0);html+='<div class="stat"><small>Mevcut stok</small><strong>'+total+' koli</strong></div>';}
+  if(!records.length)html+='<p class="muted">Bu ürün için henüz alış veya satış hareketi yok.</p>';
+  records.forEach(m=>{const count=Number(m.packageCount)||Math.round(Number(m.qty||0)/(m.package==="20"?20:30));const who=m.partyName?'<br>'+ (m.kind==="in"?'Kimden alındı: ':'Kime satıldı: ')+escapeText(m.partyName)+(m.partyPhone?' · '+escapeText(m.partyPhone):''):'';html+='<div class="product"><strong>'+(m.kind==="in"?'ALIŞ / STOK GİRİŞİ':'SATIŞ / STOK ÇIKIŞI')+'</strong><br>'+count+' koli · '+(m.package==="20"?"20'li":"30'lu")+' · '+(m.packageType==="packaged"?'Paketli':'Paketsiz')+who+'<br><span class="muted">'+escapeText(m.date?new Date(m.date).toLocaleString("tr-TR"):"Tarih yok")+'</span></div>';});
+  html+="<button type='button' class='secondary' id='closeProductDetailHistory'>Geçmişi Kapat</button>";
+  box.innerHTML=html;box.classList.remove("hidden");const closeButton=$("closeProductDetailHistory");if(closeButton)closeButton.addEventListener("click",()=>box.classList.add("hidden"));box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function addCustomer(){
+  const name=$("cname").value.trim();
+  if(!name){$("customerMessage").textContent="Adı Soyadı alanını doldurun.";return;}
+  const fields={name:name,phone:$("cphone").value.trim(),address:$("caddress").value.trim(),description:$("cdescription").value.trim()};
+  if(editingCustomerId){
+    const existing=data.customers.find(c=>c.id===editingCustomerId);
+    if(existing)Object.assign(existing,fields,{transactionDate:new Date().toISOString()});
+    $("customerMessage").textContent="Müşteri bilgileri güncellendi.";
+  }else{
+    data.customers.push({id:"c"+Date.now()+Math.random().toString(16).slice(2,6),...fields,transactionDate:new Date().toISOString(),purchaseHistory:[],paymentHistory:[]});
+    $("customerMessage").textContent="Müşteri kaydedildi.";
+  }
+  clearCustomerForm();save();
+}
+function clearCustomerForm(){
+  ["cname","cphone","caddress","cdescription"].forEach(id=>$(id).value="");
+  const btn=$("customers").querySelector(".customer-save");
+  if(btn)btn.textContent="Müşteriyi Kaydet";
+  editingCustomerId=null;
+}
+function moneyNumber(v){if(typeof v==="number")return Number.isFinite(v)?v:0;let s=String(v??0).trim().replace(/\s/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?n:0;}
+function moneyText(v){return Number(v||0).toLocaleString("tr-TR",{style:"currency",currency:"TRY",minimumFractionDigits:2,maximumFractionDigits:2});}
+function migrateCustomerLedger(c){
+  if(c.ledgerMigratedV2)return false;
+  if(!Array.isArray(c.purchaseHistory))c.purchaseHistory=[];
+  if(!Array.isArray(c.paymentHistory))c.paymentHistory=[];
+  const oldBalance=moneyNumber(c.balance),oldPaid=moneyNumber(c.paid);
+  const hasLedger=c.purchaseHistory.length>0||c.paymentHistory.length>0;
+  if(!hasLedger&&(oldBalance!==0||oldPaid!==0)){
+    const stamp=c.transactionDate||new Date().toISOString();
+    if(oldBalance+oldPaid>0)c.purchaseHistory.push({total:oldBalance+oldPaid,description:'Önceki kayıttan aktarılan toplam bakiye',date:stamp,legacy:true});
+    if(oldPaid>0)c.paymentHistory.push({amount:oldPaid,description:'Önceki kayıttan aktarılan ödeme',date:stamp,legacy:true});
+    c.balance=0;c.paid=0;
+  }
+  c.ledgerMigratedV2=true;
+  return true;
+}
+function customerTotals(c){
+  const purchases=Array.isArray(c.purchaseHistory)?c.purchaseHistory:[];
+  const payments=Array.isArray(c.paymentHistory)?c.paymentHistory:[];
+  const purchaseTotal=purchases.reduce((sum,x)=>sum+moneyNumber(x.total),0);
+  const paidTotal=payments.reduce((sum,x)=>sum+moneyNumber(x.amount),0);
+  return {purchaseTotal,paidTotal,balance:purchaseTotal-paidTotal};
+}
+function renderCustomers(){
+  const list=$("customerList");if(!list)return;
+  list.innerHTML="";
+  if(!data.customers.length){list.innerHTML='<p class="muted">Henüz müşteri kaydı yok.</p>';return;}
+  let migrated=false;
+  data.customers.forEach(c=>{
+    if(migrateCustomerLedger(c))migrated=true;
+    const totals=customerTotals(c);
+    const wrap=document.createElement("div");wrap.className="product";
+    wrap.innerHTML=`<strong>${escapeText(c.name||"")}</strong><br><span class="muted">Tel No: ${escapeText(c.phone||"")}<br>Adres: ${escapeText(c.address||"")}${c.description?`<br>Açıklama: ${escapeText(c.description)}`:""}</span><br><span class="muted">Müşteri kayıt tarihi: ${c.transactionDate?escapeText(new Date(c.transactionDate).toLocaleString("tr-TR")):"Tarih bilgisi yok"}</span><div class="grid" style="margin-top:10px"><div class="stat"><small>Toplam Bakiye</small><strong>${moneyText(totals.purchaseTotal)}</strong></div><div class="stat"><small>Ödenen</small><strong>${moneyText(totals.paidTotal)}</strong></div><div class="stat" style="grid-column:1/-1"><small>Kalan</small><strong>${moneyText(totals.balance)}</strong></div></div>`;
+    const actions=document.createElement("div");actions.className="customer-actions";
+    const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Düzenle";edit.addEventListener("click",()=>editCustomer(c.id));
+    const del=document.createElement("button");del.type="button";del.className="secondary";del.textContent="Sil";del.addEventListener("click",()=>deleteCustomer(c.id));
+    const purchase=document.createElement("button");purchase.type="button";purchase.className="secondary";purchase.textContent="Alış İşlemi Ekle";
+    const payment=document.createElement("button");payment.type="button";payment.className="secondary";payment.textContent="Ödeme İşlemi Ekle";
+    actions.append(edit,del,purchase,payment);wrap.appendChild(actions);
+    const log=document.createElement("div");log.className="customer-log hidden";
+    const purchaseForm=document.createElement("div");purchaseForm.className="hidden";
+    const productInput=document.createElement("input");productInput.placeholder="Ürün adı (Örn. DUBLE)";productInput.setAttribute("aria-label","Ürün adı");
+    const qtyInput=document.createElement("input");qtyInput.type="number";qtyInput.min="0.01";qtyInput.step="0.01";qtyInput.placeholder="Miktar (koli)";
+    const priceInput=document.createElement("input");priceInput.type="number";priceInput.min="0";priceInput.step="0.01";priceInput.placeholder="Birim fiyatı (TL)";
+    const purchaseNote=document.createElement("input");purchaseNote.placeholder="Açıklama (isteğe bağlı)";purchaseNote.setAttribute("aria-label","Alış açıklaması");
+    const preview=document.createElement("p");preview.className="muted";preview.textContent="Toplam: 0,00 ₺";
+    const updatePreview=()=>{preview.textContent="Toplam: "+moneyText(moneyNumber(qtyInput.value)*moneyNumber(priceInput.value));};
+    qtyInput.addEventListener("input",updatePreview);priceInput.addEventListener("input",updatePreview);
+    const purchaseSave=document.createElement("button");purchaseSave.type="button";purchaseSave.textContent="Alışı Kaydet";
+    purchaseForm.append(productInput,qtyInput,priceInput,purchaseNote,preview,purchaseSave);
+    const paymentForm=document.createElement("div");paymentForm.className="hidden";
+    const paymentInput=document.createElement("input");paymentInput.type="number";paymentInput.min="0.01";paymentInput.step="0.01";paymentInput.placeholder="Ödeme tutarı (TL)";
+    const paymentNote=document.createElement("input");paymentNote.placeholder="Açıklama (isteğe bağlı)";paymentNote.setAttribute("aria-label","Ödeme açıklaması");
+    const paymentSave=document.createElement("button");paymentSave.type="button";paymentSave.textContent="Ödemeyi Kaydet";
+    paymentForm.append(paymentInput,paymentNote,paymentSave);
+    purchase.addEventListener("click",()=>{log.classList.remove("hidden");purchaseForm.classList.toggle("hidden");paymentForm.classList.add("hidden");});
+    payment.addEventListener("click",()=>{log.classList.remove("hidden");paymentForm.classList.toggle("hidden");purchaseForm.classList.add("hidden");});
+    purchaseSave.addEventListener("click",()=>{
+      const product=productInput.value.trim(),qty=moneyNumber(qtyInput.value),price=moneyNumber(priceInput.value);
+      if(!product||qty<=0||price<0||priceInput.value===""){productInput.focus();return;}
+      c.purchaseHistory.push({product:product,quantity:qty,unit:"koli",unitPrice:price,total:qty*price,description:purchaseNote.value.trim()||`${product} · ${qty} koli × ${moneyText(price)}`,date:new Date().toISOString()});
+      save();
+    });
+    paymentSave.addEventListener("click",()=>{
+      const amount=moneyNumber(paymentInput.value);
+      if(paymentInput.value===""||amount<=0){paymentInput.focus();return;}
+      c.paymentHistory.push({amount:amount,description:paymentNote.value.trim(),date:new Date().toISOString()});save();
+    });
+    log.append(purchaseForm,paymentForm);
+    const history=document.createElement("div");history.className="customer-log";
+    let historyHtml='<strong>Alış geçmişi</strong>';
+    if(c.purchaseHistory.length){c.purchaseHistory.slice().reverse().forEach(x=>{const desc=x.product?`${escapeText(x.product)} · ${escapeText(x.quantity)} koli · Birim ${moneyText(x.unitPrice)} · Toplam ${moneyText(x.total)}`:escapeText(x.description||"Alış kaydı");historyHtml+=`<div class="customer-entry">${desc}${x.product&&x.description?`<br>Açıklama: ${escapeText(x.description)}`:""}<br><span class="muted">${escapeText(x.date?new Date(x.date).toLocaleString("tr-TR"):"")}</span></div>`;});}else historyHtml+='<div class="muted">Henüz alış işlemi yok.</div>';
+    historyHtml+='<br><strong>Ödeme geçmişi</strong>';
+    if(c.paymentHistory.length){c.paymentHistory.slice().reverse().forEach(x=>{historyHtml+=`<div class="customer-entry">${moneyText(x.amount)} ödeme${x.description?`<br>Açıklama: ${escapeText(x.description)}`:""}<br><span class="muted">${escapeText(x.date?new Date(x.date).toLocaleString("tr-TR"):"")}</span></div>`;});}else historyHtml+='<div class="muted">Henüz ödeme işlemi yok.</div>';
+    history.innerHTML=historyHtml;wrap.append(log,history);list.appendChild(wrap);
+  });
+  if(migrated)localStorage.setItem("tasyumData",JSON.stringify(data));
+}
+function editCustomer(id){
+  const c=data.customers.find(x=>x.id===id);if(!c)return;
+  editingCustomerId=id;
+  $("cname").value=c.name||"";$("cphone").value=c.phone||"";$("caddress").value=c.address||"";$("cdescription").value=c.description||"";
+  const btn=$("customers").querySelector(".customer-save");if(btn)btn.textContent="Değişiklikleri Kaydet";
+  $("customerMessage").textContent="Bilgileri düzenleyip kaydedin. Alış ve ödeme geçmişi korunur.";
+  $("customers").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function deleteCustomer(id){
+  const c=data.customers.find(x=>x.id===id);if(!c)return;
+  askBeforeDelete('"'+(c.name||"Müşteri")+'" silinsin mi? Alış ve ödeme geçmişi de silinir.',()=>{
+   data.customers=data.customers.filter(x=>String(x.id)!==String(id));
+   if(String(editingCustomerId)===String(id))clearCustomerForm();
+   $("customerMessage").textContent="Müşteri silindi.";save();
+  });
+}
+
+let editingWholesalerId=null;
+function addWholesaler(){
+  const name=$("wname").value.trim();
+  if(!name){$("wholesalerMessage").textContent="Ad Soyad alanını doldurun.";return;}
+  const fields={name:name,phone:$("wphone").value.trim(),company:$("wcompany").value.trim()};
+  if(editingWholesalerId){
+    const w=data.wholesalers.find(x=>String(x.id)===String(editingWholesalerId));
+    if(w)Object.assign(w,fields);
+    $("wholesalerMessage").textContent="Toptancı bilgileri güncellendi.";
+  }else{
+    data.wholesalers.push({id:"w"+Date.now()+Math.random().toString(16).slice(2,6),...fields,createdAt:new Date().toISOString(),productEntries:[],paymentHistory:[]});
+    $("wholesalerMessage").textContent="Toptancı kaydedildi.";
+  }
+  clearWholesalerForm();save();
+}
+function clearWholesalerForm(){
+  ["wname","wphone","wcompany"].forEach(id=>$(id).value="");
+  $("wholesalerSave").textContent="Toptancıyı Kaydet";editingWholesalerId=null;
+}
+function wholesalerTotals(w){
+  const entries=Array.isArray(w.productEntries)?w.productEntries:[];
+  const payments=Array.isArray(w.paymentHistory)?w.paymentHistory:[];
+  const totalProducts=entries.reduce((a,x)=>a+Math.max(0,Number(x.quantity)||0)-Math.min(Math.max(0,Number(x.quantity)||0),Math.max(0,Number(x.returned)||0)),0);
+  const returned=entries.reduce((a,x)=>a+Math.max(0,Number(x.returned)||0),0);
+  const receivable=entries.reduce((a,x)=>a+moneyNumber(x.receivable),0);
+  const paid=payments.reduce((a,x)=>a+moneyNumber(x.amount),0);
+  const cash=payments.filter(x=>(x.method||"Nakit")==="Nakit").reduce((a,x)=>a+moneyNumber(x.amount),0);
+  const post=payments.filter(x=>x.method==="Post").reduce((a,x)=>a+moneyNumber(x.amount),0);
+  const card=payments.filter(x=>x.method==="Kart").reduce((a,x)=>a+moneyNumber(x.amount),0);
+  return {totalProducts,returned,receivable,paid,cash,post,card,balance:receivable-paid};
+}
+function editWholesaler(id){
+  const w=data.wholesalers.find(x=>String(x.id)===String(id));if(!w)return;
+  editingWholesalerId=id;$("wname").value=w.name||"";$("wphone").value=w.phone||"";$("wcompany").value=w.company||"";
+  $("wholesalerSave").textContent="Değişiklikleri Kaydet";
+  $("wholesalerMessage").textContent="Bilgileri düzenleyip kaydedin. İşlem geçmişi korunur.";
+  $("wholesalers").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderWholesalers(){
+  const list=$("wholesalerList");if(!list)return;list.innerHTML="";
+  if(!Array.isArray(data.wholesalers))data.wholesalers=[];
+  if(!data.wholesalers.length){list.innerHTML='<p class="muted">Henüz toptancı kaydı yok.</p>';return;}
+  data.wholesalers.forEach(w=>{
+    if(!Array.isArray(w.productEntries))w.productEntries=[];
+    if(!Array.isArray(w.paymentHistory))w.paymentHistory=[];
+    const t=wholesalerTotals(w),wrap=document.createElement("div");wrap.className="product";
+    const heading=document.createElement("div");
+    heading.innerHTML=`<strong>${escapeText(w.name||"")}</strong><br><span class="muted">Telefon: ${escapeText(w.phone||"—")}<br>Firma: ${escapeText(w.company||"—")}<br>Kayıt: ${escapeText(w.createdAt?new Date(w.createdAt).toLocaleString("tr-TR"):"—")}</span>`;
+    wrap.appendChild(heading);
+    const stats=document.createElement("div");stats.className="grid";stats.style.marginTop="10px";
+    stats.innerHTML=`<div class="stat"><small>Toplam Ürün (iade düşülmüş)</small><strong>${t.totalProducts.toLocaleString("tr-TR")}</strong></div><div class="stat"><small>İade Edilen</small><strong>${t.returned.toLocaleString("tr-TR")}</strong></div><div class="stat"><small>Toplam Bakiye</small><strong>${moneyText(t.receivable)}</strong></div><div class="stat"><small>Nakit Ödenen</small><strong>${moneyText(t.cash)}</strong></div><div class="stat"><small>Post ile Ödenen</small><strong>${moneyText(t.post)}</strong></div><div class="stat"><small>Kart ile Ödenen</small><strong>${moneyText(t.card)}</strong></div><div class="stat"><small>Toplam Ödenen</small><strong>${moneyText(t.paid)}</strong></div><div class="stat"><small>Kalan</small><strong>${moneyText(t.balance)}</strong></div>`;
+    wrap.appendChild(stats);
+    const actions=document.createElement("div");actions.className="wholesaler-actions";
+    const edit=document.createElement("button");edit.className="secondary";edit.textContent="Düzenle";edit.onclick=()=>editWholesaler(w.id);
+    const addProduct=document.createElement("button");addProduct.textContent="Ürün / İade Ekle";
+    const addPayment=document.createElement("button");addPayment.className="secondary";addPayment.textContent="Ödeme Ekle";
+    const del=document.createElement("button");del.className="secondary";del.textContent="Toptancıyı Sil";del.dataset.armed="no";
+    actions.append(edit,addProduct,addPayment,del);wrap.appendChild(actions);
+    const form=document.createElement("div");form.className="wholesaler-form hidden";
+    const productForm=document.createElement("div");productForm.className="hidden";
+    const product=document.createElement("input");product.placeholder="Gelen ürün çeşidi (Duble, Yarka, Kılavuz vb.)";
+    const qty=document.createElement("input");qty.type="number";qty.min="0";qty.step="1";qty.placeholder="Gelen ürün miktarı";
+    const returnProduct=document.createElement("input");returnProduct.placeholder="İade ürün çeşidi (Duble, Yarka, Kılavuz vb.)";
+    const returned=document.createElement("input");returned.type="number";returned.min="0";returned.step="1";returned.placeholder="İade edilen ürün miktarı";returned.value="0";
+    const receivable=document.createElement("input");receivable.type="number";receivable.min="0";receivable.step="0.01";receivable.placeholder="Alacak tutarı (TL)";
+    const note=document.createElement("input");note.placeholder="Not / açıklama (isteğe bağlı)";
+    const productSave=document.createElement("button");productSave.textContent="Ürün İşlemini Kaydet";
+    productForm.append(product,qty,returnProduct,returned,receivable,note,productSave);
+    const paymentForm=document.createElement("div");paymentForm.className="hidden";
+    const amount=document.createElement("input");amount.type="number";amount.min="0.01";amount.step="0.01";amount.placeholder="Ödeme tutarı (TL)";
+    const paymentMethod=document.createElement("select");
+    [["Nakit","Nakit ile Ödendi"],["Post","Post ile Ödendi"],["Kart","Kart ile Ödendi"]].forEach(([v,label])=>{const o=document.createElement("option");o.value=v;o.textContent=label;paymentMethod.appendChild(o);});
+    const paymentNote=document.createElement("input");paymentNote.placeholder="Ödeme notu (isteğe bağlı)";
+    const paymentSave=document.createElement("button");paymentSave.textContent="Ödemeyi Kaydet";
+    paymentForm.append(amount,paymentMethod,paymentNote,paymentSave);form.append(productForm,paymentForm);wrap.appendChild(form);
+    addProduct.onclick=()=>{form.classList.remove("hidden");productForm.classList.toggle("hidden");paymentForm.classList.add("hidden");};
+    addPayment.onclick=()=>{form.classList.remove("hidden");paymentForm.classList.toggle("hidden");productForm.classList.add("hidden");};
+    productSave.onclick=()=>{
+      const q=Number(qty.value),r=Number(returned.value),a=moneyNumber(receivable.value);
+      if(!product.value.trim()||!Number.isInteger(q)||q<0||!Number.isInteger(r)||r<0||(r>0&&!returnProduct.value.trim())||receivable.value===""||a<0){alert("Gelen ürün çeşidini, miktarını, alacak tutarını ve iade varsa iade ürün çeşidini girin.");return;}
+      w.productEntries.push({product:product.value.trim(),quantity:q,returnProduct:returnProduct.value.trim(),returned:r,receivable:a,note:note.value.trim(),date:new Date().toISOString()});save();
+    };
+    paymentSave.onclick=()=>{
+      const a=moneyNumber(amount.value);if(amount.value===""||a<=0){alert("Geçerli bir ödeme tutarı girin.");return;}
+      w.paymentHistory.push({amount:a,method:paymentMethod.value,note:paymentNote.value.trim(),date:new Date().toISOString()});save();
+    };
+    del.onclick=()=>askBeforeDelete('"'+(w.name||"Toptancı")+'" kaydını ve işlem geçmişini silmek istiyor musunuz?',()=>{data.wholesalers=data.wholesalers.filter(x=>String(x.id)!==String(w.id));if(String(editingWholesalerId)===String(w.id))clearWholesalerForm();save();});
+    const history=document.createElement("div");history.className="wholesaler-history";
+    let html="<strong>İşlem Geçmişi</strong>";
+    const events=[];
+    w.productEntries.forEach(x=>events.push({date:x.date,type:"Ürün / İade",html:`Gelen: ${escapeText(x.product)} · ${Number(x.quantity)||0}<br>İade: ${escapeText(x.returnProduct||x.product||"—")} · ${Number(x.returned)||0}<br>Net: ${(Number(x.quantity)||0)-(Number(x.returned)||0)}<br>Alacak: ${moneyText(x.receivable)}${x.note?`<br>Not: ${escapeText(x.note)}`:""}`}));
+    w.paymentHistory.forEach(x=>events.push({date:x.date,type:"Ödeme",html:`${moneyText(x.amount)} · ${escapeText(x.method||"Nakit")} ile ödeme${x.note?`<br>Not: ${escapeText(x.note)}`:""}`}));
+    events.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+    if(events.length){events.forEach(x=>{html+=`<div class="wholesaler-entry"><strong>${x.type}</strong><br>${x.html}<br><span class="muted">${escapeText(x.date?new Date(x.date).toLocaleString("tr-TR"):"Tarih bilgisi yok")}</span></div>`;});}else html+='<p class="muted">Henüz işlem yok.</p>';
+    history.innerHTML=html;wrap.appendChild(history);list.appendChild(wrap);
+  });
+}
+
+async function digestText(value){
+ const bytes=new TextEncoder().encode(value);
+ const hash=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function createRecoveryCode(){
+ if(!crypto.subtle){$("recoveryCodeDisplay").textContent="Bu tarayıcı güvenli şifreleme desteği sunmuyor.";return;}
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ const bytes=crypto.getRandomValues(new Uint8Array(12));
+ const code=Array.from(bytes,b=>chars[b%chars.length]).join("");
+ localStorage.setItem("tasyumRecoveryHash",await digestText(code));
+ $("recoveryCodeDisplay").textContent="KURTARMA KODUNUZ: "+code+" — Bu kodu kâğıda yazıp güvenli yerde saklayın. Ekrandan ayrılınca tekrar gösterilmez.";
+}
+async function recoverPin(){
+ const code=$("recoveryInput").value.trim().toUpperCase();
+ const saved=localStorage.getItem("tasyumRecoveryHash");
+ if(!saved){$("recoveryMsg").textContent="Önce Ayarlar bölümünden kurtarma kodu oluşturulmalı.";return;}
+ if(await digestText(code)!==saved){$("recoveryMsg").textContent="Kurtarma kodu yanlış.";return;}
+ const next=$("recoveryNewPin").value;
+ if(!/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{4,12}$/.test(next)){ $("recoveryMsg").textContent="PIN 4-12 karakter olmalı ve harf ile rakam içermeli.";return;}
+ localStorage.setItem("tasyumPin",next);
+ localStorage.removeItem("tasyumRecoveryHash");
+ $("recoveryInput").value="";$("recoveryNewPin").value="";$("recoveryMsg").textContent="PIN yenilendi. Yeni PIN ile giriş yapabilirsiniz. Yeni kurtarma kodu oluşturmayı unutmayın.";
+}
+async function deriveBackupKey(password,salt){
+ const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function toB64(bytes){let bin="";new Uint8Array(bytes).forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+function fromB64(str){return Uint8Array.from(atob(str),c=>c.charCodeAt(0));}
+async function secureBackup(){
+ const message=$("restoreMessage");
+ const pass=$("backupPass").value;
+ message.textContent="Yedek hazırlanıyor... Lütfen bekleyin.";
+ if(pass.length<8){message.textContent="Yedekleme parolası en az 8 karakter olmalı.";return;}
+ try{
+  const cryptoApi=window.crypto;
+  if(!cryptoApi || !cryptoApi.subtle || typeof cryptoApi.getRandomValues!=="function"){
+    message.textContent="Bu uygulamanın açıldığı ortam şifreli yedekleme özelliğini desteklemiyor. Dosyayı Safari'de açıp tekrar deneyin. Hiçbir kayıt değiştirilmedi.";
+    return;
+  }
+  const payload={format:"TASYUM_ENCRYPTED_BACKUP_V1",createdAt:new Date().toISOString(),data:data,personnel:personnelRecords,expenses:expenseRecords,settings:appSettings};
+  const salt=cryptoApi.getRandomValues(new Uint8Array(16));
+  const iv=cryptoApi.getRandomValues(new Uint8Array(12));
+  const key=await deriveBackupKey(pass,salt);
+  const encrypted=await cryptoApi.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify(payload)));
+  const fileData={format:"TASYUM_ENCRYPTED_BACKUP_V1",salt:toB64(salt),iv:toB64(iv),ciphertext:toB64(encrypted)};
+  const blob=new Blob([JSON.stringify(fileData)],{type:"application/json"});
+  const filename="TASYUM_STOK_SIFRELI_YEDEK.json";
+  let shared=false;
+  if(typeof File!=="undefined" && navigator.share){
+    try{
+      const backupFile=new File([blob],filename,{type:"application/json"});
+      if(!navigator.canShare || navigator.canShare({files:[backupFile]})){
+        await navigator.share({files:[backupFile],title:"TAŞYUM STOK şifreli yedek"});
+        shared=true;
+      }
+    }catch(shareError){
+      if(shareError && shareError.name==="AbortError"){
+        message.textContent="Paylaşım ekranı kapatıldı. Yedek dosyası hazır; aşağıdaki indirme bağlantısını kullanabilirsiniz.";
+      }
+    }
+  }
+  if(shared){
+    markBackupCompleted();
+    message.textContent="Şifreli yedek paylaşım ekranına gönderildi. Dosyalar'a Kaydet veya Google Drive'ı seçin. Yedekleme parolanızı güvenli yerde saklayın.";
+    return;
+  }
+  const url=URL.createObjectURL(blob);
+  message.textContent="Şifreli yedek hazır. Aşağıdaki bağlantıya dokunup Dosyalar'a kaydedin:";
+  const link=document.createElement("a");
+  link.href=url;link.download=filename;link.textContent="ŞİFRELİ YEDEK DOSYASINI İNDİR";
+  link.addEventListener("click",markBackupCompleted,{once:true});
+  link.style.display="inline-block";link.style.marginTop="10px";link.style.padding="10px 12px";
+  link.style.borderRadius="10px";link.style.background="var(--accent, #8b5cf6)";link.style.color="#fff";
+  link.style.fontWeight="700";link.style.textDecoration="none";
+  message.appendChild(document.createElement("br"));message.appendChild(link);
+  // URL is intentionally kept alive so the user can tap the visible link later.
+ }catch(e){
+  message.textContent="Yedek oluşturulamadı: "+(e && e.message ? e.message : String(e))+". Mevcut kayıtlarınız değiştirilmedi.";
+ }
+}
+async function restoreSecureBackup(){
+ const file=$("restoreFile").files[0],pass=$("restorePass").value;
+ if(!file||!pass){$("restoreMessage").textContent="Yedek dosyasını ve parolasını girin.";return;}
+ try{
+  if(!window.crypto || !window.crypto.subtle){$("restoreMessage").textContent="Bu uygulamanın açıldığı ortam şifreli yedek çözmeyi desteklemiyor. Safari'de açıp tekrar deneyin.";return;}
+  const wrapper=JSON.parse(await file.text());
+  if(wrapper.format!=="TASYUM_ENCRYPTED_BACKUP_V1")throw new Error("Bu şifreli TAŞYUM yedeği değil.");
+  const key=await deriveBackupKey(pass,fromB64(wrapper.salt));
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(wrapper.iv)},key,fromB64(wrapper.ciphertext));
+  const backupData=JSON.parse(new TextDecoder().decode(plain));
+  if(!backupData.data||!Array.isArray(backupData.data.products)||!Array.isArray(backupData.data.moves))throw new Error("Yedek içeriği geçersiz.");
+  const incoming=backupData.data;
+  const merge=(current,old,key)=>{const seen=new Set(current.map(x=>String(x[key])));old.forEach(x=>{if(x&&x[key]!=null&&!seen.has(String(x[key]))){current.push(x);seen.add(String(x[key]));}});};
+  merge(data.products,incoming.products,"name");
+  const moveKeys=new Set(data.moves.map(x=>JSON.stringify(x)));
+  (incoming.moves||[]).forEach(x=>{const k=JSON.stringify(x);if(!moveKeys.has(k)){data.moves.push(x);moveKeys.add(k);}});
+  merge(data.customers,incoming.customers||[],"id");merge(data.wholesalers,incoming.wholesalers||[],"id");
+  const coopKeys=new Set(data.coopPriceWeeks.map(x=>String(x.weekStart)));(incoming.coopPriceWeeks||[]).forEach(x=>{if(x&&x.weekStart&&!coopKeys.has(String(x.weekStart))){data.coopPriceWeeks.push(x);coopKeys.add(String(x.weekStart));}});
+  localStorage.setItem("tasyumData",JSON.stringify(data));
+  const people=Array.isArray(backupData.personnel)?backupData.personnel:[];
+  merge(personnelRecords,people,"id");localStorage.setItem("tasyumPersonnel",JSON.stringify(personnelRecords));
+  const oldExpenses=Array.isArray(backupData.expenses)?backupData.expenses:[];merge(expenseRecords,oldExpenses,"id");localStorage.setItem("tasyumExpenses",JSON.stringify(expenseRecords));
+  if(backupData.settings){appSettings={...DEFAULT_SETTINGS,...backupData.settings};localStorage.setItem("tasyumSettings",JSON.stringify(appSettings));applySettings();}
+  render();$("restoreMessage").textContent="Yedek açıldı. Kayıtlar mevcut veriler silinmeden birleştirildi. Ürün, personel, gelir/masraf kayıtları ve stok hareketleri geri yüklendi.";
+  $("restoreFile").value="";$("restorePass").value="";
+ }catch(e){$("restoreMessage").textContent="Yedek açılamadı. Parola yanlış veya dosya bozuk olabilir.";}
+}
+
+function logout(){
+  // PIN koruması açık olsun veya olmasın ÇIKIŞ düğmesi oturumu kapatıp giriş ekranına döndürür.
+  const appRoot=$("app"), lockScreen=$("lock");
+  if(appRoot)appRoot.classList.add("hidden");
+  if(lockScreen)lockScreen.classList.remove("hidden");
+  if($("pin"))$("pin").value="";
+  if($("lockMsg"))$("lockMsg").textContent="Oturum kapatıldı.";
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+}
+
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function backup(){
+  let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  let url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="tasyum-yedek.json";a.addEventListener("click",markBackupCompleted,{once:true});a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+
+function restoreBackup(){
+  const file=$("restoreFile").files[0];
+  if(!file){$("restoreMessage").textContent="Önce yedek JSON dosyasını seçin.";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const backupData=JSON.parse(String(reader.result||""));
+      if(!backupData||!Array.isArray(backupData.products)||!Array.isArray(backupData.moves)){
+        throw new Error("Yedek dosyasının biçimi geçersiz.");
+      }
+      const productNames=new Set(data.products.map(p=>String(p.name)));
+      let addedProducts=0,addedMoves=0;
+      backupData.products.forEach(p=>{
+        if(p&&p.name&&!productNames.has(String(p.name))){
+          data.products.push(p);productNames.add(String(p.name));addedProducts++;
+        }
+      });
+
+      const moveKeys=new Set(data.moves.map(m=>[
+        m.date,m.kind,m.product,m.qty,m.packageType,m.package,m.packageCount
+      ].join("|")));
+      backupData.moves.forEach(m=>{
+        if(!m||!m.date||!m.product||!["in","out"].includes(m.kind)||!Number.isFinite(Number(m.qty)))return;
+        const key=[m.date,m.kind,m.product,m.qty,m.packageType,m.package,m.packageCount].join("|");
+        if(!moveKeys.has(key)){data.moves.push(m);moveKeys.add(key);addedMoves++;}
+      });
+
+      const customerIds=new Set(data.customers.map(c=>String(c.id)));
+      let addedCustomers=0;
+      (Array.isArray(backupData.customers)?backupData.customers:[]).forEach(c=>{if(c&&c.id&&!customerIds.has(String(c.id))){data.customers.push(c);customerIds.add(String(c.id));addedCustomers++;}});
+      const coopKeys=new Set(data.coopPriceWeeks.map(x=>String(x.weekStart)));
+      (Array.isArray(backupData.coopPriceWeeks)?backupData.coopPriceWeeks:[]).forEach(x=>{if(x&&x.weekStart&&!coopKeys.has(String(x.weekStart))){data.coopPriceWeeks.push(x);coopKeys.add(String(x.weekStart));}});
+      const wholesalerIds=new Set(data.wholesalers.map(w=>String(w.id)));
+      let addedWholesalers=0;
+      (Array.isArray(backupData.wholesalers)?backupData.wholesalers:[]).forEach(w=>{if(w&&w.id&&!wholesalerIds.has(String(w.id))){data.wholesalers.push(w);wholesalerIds.add(String(w.id));addedWholesalers++;}});
+      localStorage.setItem("tasyumData",JSON.stringify(data));
+      if(Array.isArray(backupData.expenses)){const seenExpenses=new Set(expenseRecords.map(x=>String(x.id)));backupData.expenses.forEach(x=>{if(x&&x.id&&!seenExpenses.has(String(x.id))){expenseRecords.push(x);seenExpenses.add(String(x.id));}});localStorage.setItem("tasyumExpenses",JSON.stringify(expenseRecords));}
+      render();
+      $("restoreMessage").textContent=addedProducts+" ürün, "+addedMoves+" hareket, "+addedCustomers+" müşteri ve "+addedWholesalers+" toptancı eklendi. Mevcut kayıtlar korundu.";
+      $("restoreFile").value="";
+    }catch(err){
+      $("restoreMessage").textContent="Yedek yüklenemedi: "+err.message;
+    }
+  };
+  reader.onerror=()=>{$("restoreMessage").textContent="Dosya okunamadı."};
+  reader.readAsText(file);
+}
+
+function tick(){
+  $("clock").textContent=new Date().toLocaleString("tr-TR");
+  if(!$("app").classList.contains("hidden"))updateDailySales();
+}
+applySettings();
+initPinProtection();
+tick();setInterval(tick,1000);
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(()=>console.log("TAŞYUM STOK çevrimdışı hazır"))
+      .catch(error=>console.log("Çevrimdışı kayıt hatası:",error));
+  });
+}
+document.addEventListener("DOMContentLoaded",()=>{if($("expenseCategory"))toggleFuelFields();});
+</script>
+<script>/* TAŞYUM STOK v34: tavuk/çıkış konumu, tema paletleri ve okunaklı menü */</script>
+</body>
+</html>
